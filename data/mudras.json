@@ -376,13 +376,13 @@
    "Do not force the ring finger; keep it relaxed",
    "Meaning varies by style"
   ],
-  "media": "media/mudras/tripataka.svg",
+  "media": "media/photos/mudras/tripataka.jpg",
   "drawing": "media/mudras/tripataka.svg",
-  "kind_media": "drawing",
+  "kind_media": "photo",
   "views": [
    {
-    "src": "media/mudras/tripataka.svg",
-    "label": "Diagram"
+    "src": "media/photos/mudras/tripataka.jpg",
+    "label": "Main view"
    }
   ],
   "approx": false,
