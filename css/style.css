@@ -281,3 +281,7 @@ dialog{max-width:1400px;width:96%;max-height:94vh}
 .dg{height:min(calc(94vh - 6px),900px);max-height:calc(94vh - 6px)}
 @media(max-width:820px){.dg{height:auto;max-height:none}}
 @media(min-width:821px){.dcont{font-size:clamp(.98rem,2.2vh,1.18rem);line-height:1.45}.dcont h3{font-size:1.1em;margin:.9em 0 .25em}.dcont .src{font-size:.85em}.dcol li{margin:.25em 0}}
+
+/* detail dialog v3: single column on the right, scrolls if long */
+.dbody{grid-template-columns:1fr}
+@media(min-width:821px){.dcont{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#f29a2e #f1e6cb}.dcont::-webkit-scrollbar{width:8px}.dcont::-webkit-scrollbar-track{background:#f1e6cb;border-radius:8px}.dcont::-webkit-scrollbar-thumb{background:#f29a2e;border-radius:8px}}
