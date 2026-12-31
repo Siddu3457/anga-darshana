@@ -68,6 +68,10 @@
    {
     "src": "media/photos/asanas/gomukhasana.jpg",
     "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/gomukhasana-back.jpg",
+    "label": "Back view"
    }
   ],
   "posture_only": false
