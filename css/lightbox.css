@@ -1,0 +1,15 @@
+#gm,#pfig{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#1c0a0ef0;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.lb.on{opacity:1;visibility:visible}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:80vh;border-radius:14px;box-shadow:0 20px 60px #000a;background:#fff8e8}
+.lb img.lbin{animation:lbz .4s var(--ease,ease) both}
+@keyframes lbz{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lb figcaption{color:#f4e3c0;margin-top:12px;font-size:.95rem}
+.lb button{position:absolute;border:0;color:#fff8e8;background:#ffffff1f;border-radius:50%;width:48px;height:48px;font-size:1.9rem;line-height:1;cursor:pointer;transition:.2s}
+.lb button:hover{background:#f29a2e;transform:scale(1.08)}
+.lbx{top:18px;right:18px}.lbp{left:18px;top:50%;margin-top:-24px}.lbn{right:18px;top:50%;margin-top:-24px}
+.lb.one .lbp,.lb.one .lbn{display:none}
+body.lbo{overflow:hidden}
+@media(max-width:600px){.lbp{left:6px}.lbn{right:6px}.lb button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.lb,.lb img.lbin{transition:none;animation:none}}
