@@ -1,0 +1,62 @@
+/* polish: motion, depth and finish. transform and opacity only. */
+:root{--ease:cubic-bezier(.22,.8,.26,1)}
+html{scroll-behavior:smooth}
+main{animation:pgin .55s var(--ease) both}
+body.leaving main{animation:pgout .18s ease forwards}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pgout{to{opacity:0;transform:translateY(-8px)}}
+/* scroll progress */
+.sprogress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--saffron),var(--maroon));z-index:60;pointer-events:none}
+/* staggered cards */
+.grid>.card.in,.grid>.card.reveal.in{animation:cardin .6s var(--ease) both}
+.grid>.card:nth-child(4n+1){animation-delay:0s}.grid>.card:nth-child(4n+2){animation-delay:.07s}.grid>.card:nth-child(4n+3){animation-delay:.14s}.grid>.card:nth-child(4n+4){animation-delay:.21s}
+@keyframes cardin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+/* image placeholders */
+img.shim{background:linear-gradient(100deg,#f1e6cb 30%,#fff8e8 50%,#f1e6cb 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
+img.ld{animation:imgin .5s ease both}
+@keyframes shim{to{background-position:-120% 0}}
+@keyframes imgin{from{opacity:.2;filter:blur(6px)}to{opacity:1;filter:none}}
+/* dialog */
+dialog[open]{animation:dpop .38s var(--ease) both}
+dialog.closing{animation:dout .2s ease forwards}
+dialog[open]::backdrop{animation:bdin .3s ease both}
+dialog.closing::backdrop{animation:bdout .2s ease forwards}
+@keyframes dpop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes dout{to{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes bdin{from{opacity:0}to{opacity:1}}@keyframes bdout{to{opacity:0}}
+.dcont>*{animation:cin .5s var(--ease) both}
+.dcont>*:nth-child(2){animation-delay:.05s}.dcont>*:nth-child(3){animation-delay:.1s}.dcont>*:nth-child(4){animation-delay:.15s}.dcont>*:nth-child(5){animation-delay:.2s}
+@keyframes cin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#gm.fx{animation:gfade .4s ease both}
+@keyframes gfade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+/* buttons: press and ripple */
+.btn,.tabs button,.gt,.step12{position:relative;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+/* hero life */
+.hero{position:relative;overflow:hidden}
+.hero .mand{animation:spin 140s linear infinite}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#fbd27a66,transparent 65%);left:-80px;bottom:-160px;animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translate(60px,-40px) scale(1.15)}}
+.pagehead .mand{animation:spin 160s linear infinite}
+/* surya: step change, breath pulse */
+.lesson .linfo.swap>*,.lesson .lfig .pfig.swap{animation:stepin .5s var(--ease) both}
+@keyframes stepin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lesson .pfig.swap{animation:pfin .6s var(--ease) both}
+@keyframes pfin{from{opacity:.3;transform:scale(1.04)}to{opacity:1;transform:none}}
+.lesson[data-run=on][data-breath=inhale] .ringwrap{animation:inh 4s ease-in-out infinite}
+.lesson[data-run=on][data-breath=exhale] .ringwrap{animation:exh 4s ease-in-out infinite}
+@keyframes inh{from{transform:scale(.94)}to{transform:scale(1.06)}}
+@keyframes exh{from{transform:scale(1.06)}to{transform:scale(.94)}}
+.lesson[data-run=on] .big{animation:tick 1s ease-in-out infinite}
+@keyframes tick{50%{transform:scale(1.04)}}
+.dots span{transition:transform .35s var(--ease),background .3s}
+.dots span.on,.dots span[aria-current=true]{transform:scale(1.2)}
+.step12.cur{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px #f29a2e44,0 8px 24px #f29a2e44}}
+.stats b{display:inline-block;font-variant-numeric:tabular-nums}
+/* sticky filter bar */
+body[data-page=library] .tools{position:sticky;top:58px;z-index:15;background:linear-gradient(180deg,#fbf3e2f2,#fbf3e2e0);backdrop-filter:blur(8px);padding:10px 12px;margin:0 -12px 18px;border-radius:14px;box-shadow:0 6px 18px #6b1f2a14}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){main,.hero .mand,.hero::after,.lesson *,dialog,.dcont>*,.grid>.card,img.shim,img.ld{animation:none!important}.sprogress{display:none}}
