@@ -214,3 +214,17 @@ body[data-page=surya] main{padding-top:14px;padding-bottom:30px}
 @media(max-width:900px){.steps12{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.steps12{grid-template-columns:repeat(2,1fr)}}
 
+/* lesson v2: big pose image left, ring + text right */
+.lesson{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"fig ring" "fig info";grid-template-rows:auto 1fr;gap:6px 32px;align-items:center;padding:20px 24px}
+.lesson .lfig{grid-area:fig;grid-row:1/3}
+.lesson .lring{grid-area:ring}
+.lesson .linfo{grid-area:info;align-self:start}
+.lesson .lfig .dots{margin:0 0 10px;flex-wrap:wrap;gap:6px}
+.lesson .pfig{width:100%;height:auto;max-height:calc(100vh - 300px);min-height:260px;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:0;box-shadow:0 10px 30px #6b1f2a30}
+.lesson .ringwrap{width:min(150px,22vh);margin:22px auto 24px}
+.lesson .big{font-size:clamp(1.6rem,4.5vh,2.2rem)}
+.lesson .linfo,.lesson .linfo *{text-align:center}
+.lesson .linfo .dev{display:block;width:100%;margin:2px auto;padding:0}
+.lesson h2{margin:0}
+@media(max-width:860px){.lesson{grid-template-columns:1fr;grid-template-areas:"fig" "ring" "info";grid-template-rows:auto;padding:14px}.lesson .lfig{grid-row:auto}.lesson .pfig{max-height:none;min-height:0}.lesson .ringwrap{width:min(150px,45vw)}}
+
