@@ -30,6 +30,10 @@
    {
     "src": "media/photos/asanas/svastikasana.jpg",
     "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/svastikasana-side.jpg",
+    "label": "Side view"
    }
   ],
   "approx": false,
@@ -107,6 +111,10 @@
    {
     "src": "media/photos/asanas/virasana.jpg",
     "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/virasana-side.jpg",
+    "label": "Side view"
    }
   ],
   "approx": false,
@@ -446,6 +454,10 @@
    {
     "src": "media/photos/asanas/siddhasana.jpg",
     "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/siddhasana-side.jpg",
+    "label": "Side view"
    }
   ],
   "approx": false,
