@@ -25,7 +25,15 @@
   ],
   "media": "media/photos/asanas/svastikasana.jpg",
   "drawing": "media/asanas/svastikasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/svastikasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "gomukhasana",
@@ -55,7 +63,14 @@
   "media": "media/photos/asanas/gomukhasana.jpg",
   "drawing": "media/asanas/gomukhasana.svg",
   "kind_media": "photo",
-  "approx": true
+  "approx": false,
+  "views": [
+   {
+    "src": "media/photos/asanas/gomukhasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "posture_only": false
  },
  {
   "id": "virasana",
@@ -83,7 +98,15 @@
   ],
   "media": "media/photos/asanas/virasana.jpg",
   "drawing": "media/asanas/virasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/virasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "kurmasana",
@@ -111,7 +134,15 @@
   ],
   "media": "media/photos/asanas/kurmasana.jpg",
   "drawing": "media/asanas/kurmasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/kurmasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "kukkutasana",
@@ -140,7 +171,18 @@
   "media": "media/photos/asanas/kukkutasana.jpg",
   "drawing": "media/asanas/kukkutasana.svg",
   "kind_media": "photo",
-  "approx": true
+  "approx": false,
+  "views": [
+   {
+    "src": "media/photos/asanas/kukkutasana.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/kukkutasana-side.jpg",
+    "label": "Side view"
+   }
+  ],
+  "posture_only": false
  },
  {
   "id": "uttana-kurmakasana",
@@ -168,7 +210,18 @@
   "media": "media/photos/asanas/uttana-kurmakasana.jpg",
   "drawing": "media/asanas/uttana-kurmakasana.svg",
   "kind_media": "photo",
-  "approx": true
+  "approx": true,
+  "views": [
+   {
+    "src": "media/photos/asanas/uttana-kurmakasana.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/uttana-kurmakasana-top.jpg",
+    "label": "View from the head"
+   }
+  ],
+  "posture_only": false
  },
  {
   "id": "dhanurasana",
@@ -196,7 +249,19 @@
   ],
   "media": "media/photos/asanas/dhanurasana.jpg",
   "drawing": "media/asanas/dhanurasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/dhanurasana.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/dhanurasana-front.jpg",
+    "label": "Front view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "matsyendrasana",
@@ -224,7 +289,15 @@
   ],
   "media": "media/photos/asanas/matsyendrasana.jpg",
   "drawing": "media/asanas/matsyendrasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/matsyendrasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "paschimottanasana",
@@ -252,7 +325,15 @@
   ],
   "media": "media/photos/asanas/paschimottanasana.jpg",
   "drawing": "media/asanas/paschimottanasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/paschimottanasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "mayurasana",
@@ -281,7 +362,18 @@
   "media": "media/photos/asanas/mayurasana.jpg",
   "drawing": "media/asanas/mayurasana.svg",
   "kind_media": "photo",
-  "approx": true
+  "approx": false,
+  "views": [
+   {
+    "src": "media/photos/asanas/mayurasana.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/mayurasana-front.jpg",
+    "label": "Three-quarter front view"
+   }
+  ],
+  "posture_only": false
  },
  {
   "id": "shavasana",
@@ -309,7 +401,15 @@
   ],
   "media": "media/photos/asanas/shavasana.jpg",
   "drawing": "media/asanas/shavasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/shavasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "siddhasana",
@@ -337,7 +437,15 @@
   ],
   "media": "media/photos/asanas/siddhasana.jpg",
   "drawing": "media/asanas/siddhasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/siddhasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "padmasana",
@@ -365,7 +473,19 @@
   ],
   "media": "media/photos/asanas/padmasana.jpg",
   "drawing": "media/asanas/padmasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/padmasana.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/padmasana-side.jpg",
+    "label": "Side view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "simhasana",
@@ -393,7 +513,15 @@
   ],
   "media": "media/photos/asanas/simhasana.jpg",
   "drawing": "media/asanas/simhasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/simhasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "bhadrasana",
@@ -421,6 +549,14 @@
   ],
   "media": "media/photos/asanas/bhadrasana.jpg",
   "drawing": "media/asanas/bhadrasana.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/asanas/bhadrasana.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  }
 ]

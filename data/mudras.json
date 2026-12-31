@@ -25,7 +25,15 @@
   ],
   "media": "media/photos/mudras/maha-mudra.jpg",
   "drawing": "media/mudras/maha-mudra.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/maha-mudra.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "maha-bandha",
@@ -51,9 +59,21 @@
    "Advanced; learn the individual locks first",
    "Avoid in pregnancy and with hypertension"
   ],
-  "media": "media/mudras/maha-bandha.svg",
+  "media": "media/photos/mudras/maha-bandha.jpg",
   "drawing": "media/mudras/maha-bandha.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/maha-bandha.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/maha-bandha.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "uddiyana-bandha",
@@ -80,9 +100,21 @@
    "Practise on an empty stomach",
    "Avoid in pregnancy, menstruation, hernia, ulcers or heart conditions"
   ],
-  "media": "media/mudras/uddiyana-bandha.svg",
+  "media": "media/photos/mudras/uddiyana-bandha.jpg",
   "drawing": "media/mudras/uddiyana-bandha.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/uddiyana-bandha.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/uddiyana-bandha.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "jalandhara-bandha",
@@ -108,9 +140,21 @@
    "Avoid with neck problems, vertigo or high blood pressure",
    "Hold only briefly"
   ],
-  "media": "media/mudras/jalandhara-bandha.svg",
+  "media": "media/photos/mudras/jalandhara-bandha.jpg",
   "drawing": "media/mudras/jalandhara-bandha.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/jalandhara-bandha.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/jalandhara-bandha.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "mula-bandha",
@@ -136,9 +180,21 @@
    "Do not over-clench; keep the contraction soft",
    "Seek guidance if pregnant or recovering from surgery"
   ],
-  "media": "media/mudras/mula-bandha.svg",
+  "media": "media/photos/mudras/mula-bandha.jpg",
   "drawing": "media/mudras/mula-bandha.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/mula-bandha.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/mula-bandha.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "viparita-karani",
@@ -166,7 +222,15 @@
   ],
   "media": "media/photos/mudras/viparita-karani.jpg",
   "drawing": "media/mudras/viparita-karani.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/viparita-karani.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "shambhavi-mudra",
@@ -192,9 +256,21 @@
    "Stop if the eyes ache or headache starts",
    "Avoid with eye conditions"
   ],
-  "media": "media/mudras/shambhavi-mudra.svg",
+  "media": "media/photos/mudras/shambhavi-mudra.jpg",
   "drawing": "media/mudras/shambhavi-mudra.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/shambhavi-mudra.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/shambhavi-mudra.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "ashwini-mudra",
@@ -220,9 +296,21 @@
    "Do not strain",
    "Seek guidance after surgery or in pregnancy"
   ],
-  "media": "media/mudras/ashwini-mudra.svg",
+  "media": "media/photos/mudras/ashwini-mudra.jpg",
   "drawing": "media/mudras/ashwini-mudra.svg",
-  "kind_media": "drawing"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/ashwini-mudra.jpg",
+    "label": "Posture"
+   },
+   {
+    "src": "media/mudras/ashwini-mudra.svg",
+    "label": "Diagram: where attention goes"
+   }
+  ],
+  "approx": false,
+  "posture_only": true
  },
  {
   "id": "pataka",
@@ -250,7 +338,19 @@
   ],
   "media": "media/photos/mudras/pataka.jpg",
   "drawing": "media/mudras/pataka.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/pataka.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/pataka-side.jpg",
+    "label": "Side view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "tripataka",
@@ -276,9 +376,17 @@
    "Do not force the ring finger; keep it relaxed",
    "Meaning varies by style"
   ],
-  "media": "media/photos/mudras/tripataka.jpg",
+  "media": "media/mudras/tripataka.svg",
   "drawing": "media/mudras/tripataka.svg",
-  "kind_media": "photo"
+  "kind_media": "drawing",
+  "views": [
+   {
+    "src": "media/mudras/tripataka.svg",
+    "label": "Diagram"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "ardhachandra",
@@ -306,7 +414,15 @@
   ],
   "media": "media/photos/mudras/ardhachandra.jpg",
   "drawing": "media/mudras/ardhachandra.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/ardhachandra.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "mushti",
@@ -334,7 +450,15 @@
   ],
   "media": "media/photos/mudras/mushti.jpg",
   "drawing": "media/mudras/mushti.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/mushti.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "shikhara",
@@ -362,7 +486,15 @@
   ],
   "media": "media/photos/mudras/shikhara.jpg",
   "drawing": "media/mudras/shikhara.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/shikhara.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "anjali",
@@ -390,7 +522,15 @@
   ],
   "media": "media/photos/mudras/anjali.jpg",
   "drawing": "media/mudras/anjali.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/anjali.jpg",
+    "label": "Main view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  },
  {
   "id": "suchi",
@@ -418,6 +558,18 @@
   ],
   "media": "media/photos/mudras/suchi.jpg",
   "drawing": "media/mudras/suchi.svg",
-  "kind_media": "photo"
+  "kind_media": "photo",
+  "views": [
+   {
+    "src": "media/photos/mudras/suchi.jpg",
+    "label": "Main view"
+   },
+   {
+    "src": "media/photos/views/suchi-side.jpg",
+    "label": "Side view"
+   }
+  ],
+  "approx": false,
+  "posture_only": false
  }
 ]
