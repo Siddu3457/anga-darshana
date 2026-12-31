@@ -1,0 +1,120 @@
+(function(){
+const $=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function mandala(){let s='<svg class="mand" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#e9b949" stroke-width=".5">';
+for(let r of [95,80,62,44,26,10])s+='<circle r="'+r+'" stroke-opacity="'+(r>60?.5:.8)+'"/>';
+const petal=(len,w,n,ro,op)=>{let t='';for(let i=0;i<n;i++)t+='<path transform="rotate('+(i*360/n)+')" d="M0 -'+ro+' C '+w+' -'+(ro+len*.4)+' '+w+' -'+(ro+len*.7)+' 0 -'+(ro+len)+' C -'+w+' -'+(ro+len*.7)+' -'+w+' -'+(ro+len*.4)+' 0 -'+ro+'Z" stroke-opacity="'+op+'"/>';return t};
+s+=petal(18,7,24,62,.9)+petal(16,6,16,44,.9)+petal(12,5,12,26,1)+petal(10,4,8,10,1);
+for(let i=0;i<48;i++)s+='<line transform="rotate('+(i*7.5)+')" y1="-95" y2="-'+(i%2?90:86)+'" stroke-opacity=".7"/>';
+return s+'</svg>'}
+function sun(){let s='<svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="14" fill="#f29a2e"/><circle r="10" fill="#fbd27a"/>';
+for(let i=0;i<12;i++)s+='<path transform="rotate('+(i*30)+')" d="M-3 -20 L0 -40 L3 -20Z" fill="#e9b949"/>';return s+'</svg>'}
+const logo='<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="12" fill="#f29a2e"/>'+Array.from({length:8},(_,i)=>'<path transform="rotate('+(i*45)+')" d="M-6 -16 L0 -44 L6 -16Z" fill="#e9b949"/>').join('')+'</svg>';
+const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));setTimeout(()=>document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in')),1500)};
+window.addEventListener('load',()=>{document.querySelectorAll('[data-mandala]').forEach(h=>h.insertAdjacentHTML('afterbegin',mandala()));const sh=$('[data-sun]');if(sh)sh.insertAdjacentHTML('afterbegin',sun());setTimeout(reveal,50)});
+
+function customSelect(sel,forceUp){
+ const w=el('div','cs'),b=el('button','cs-btn'),ul=el('ul','cs-list');b.type='button';b.setAttribute('aria-haspopup','listbox');ul.setAttribute('role','listbox');
+ sel.parentNode.insertBefore(w,sel);w.append(sel,b,ul);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');sel.disabled=false;
+ const lab=()=>{b.textContent=sel.options[sel.selectedIndex].textContent};
+ Array.from(sel.options).forEach((o,k)=>{const li=el('li',null,esc(o.textContent));li.setAttribute('role','option');li.onclick=()=>{sel.selectedIndex=k;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();w.classList.remove('open')};ul.appendChild(li)});
+ function sync(){lab();Array.from(ul.children).forEach((li,k)=>li.setAttribute('aria-selected',k===sel.selectedIndex))}
+ b.onclick=e=>{e.stopPropagation();const o=!w.classList.contains('open');document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open'));if(o){w.classList.add('open');const r=b.getBoundingClientRect();w.classList.toggle('up',forceUp||(innerHeight-r.bottom<280&&r.top>280))}};
+ b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=sel.selectedIndex+(e.key==='ArrowDown'?1:-1);if(n>=0&&n<sel.options.length){sel.selectedIndex=n;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}}else if(e.key==='Escape')w.classList.remove('open')};
+ sync();
+}
+document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open')));
+const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
+const here=location.pathname.split('/').pop()||'index.html';
+document.body.insertAdjacentHTML('afterbegin','<a class="skip" href="#main">Skip to content</a><header class="site"><div class="bar"><a class="brand" href="index.html">'+logo+'Amrita <span>Darshanam</span></a><nav aria-label="Main">'+pages.map(p=>'<a href="'+p[0]+'"'+(p[0]===here?' aria-current="page"':'')+'>'+p[1]+'</a>').join('')+'</nav></div></header>');
+document.body.insertAdjacentHTML('beforeend','<footer>Amrita Darshanam: source-linked Indian embodied practices. Educational only, not medical advice. <a href="sources.html">Sources</a></footer>');
+async function load(){
+ if(window.IKS_DATA)return window.IKS_DATA;
+ const names=['asanas','mudras','surya','sources','roadmap'],d={};
+ for(const n of names){d[n]=await (await fetch('data/'+n+'.json')).json()}
+ return d;
+}
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb&&!t.dataset.done){t.dataset.done=1;t.src=t.dataset.fb}},true);
+const page=document.body.dataset.page;
+load().then(D=>{({library,surya,sources,roadmap,planner})[page]?.(D);setTimeout(reveal,60)}).catch(e=>{const m=$('#app');if(m)m.textContent='Could not load content: '+e.message});
+function library(D){
+ const app=$('#app');let kind='asanas';
+ app.innerHTML='<div class="tools"><div class="tabs" role="group" aria-label="Type"><button data-k="asanas" aria-pressed="true">Asanas (15)</button><button data-k="mudras" aria-pressed="false">Mudras (15)</button></div><input type="search" id="q" placeholder="Search name, meaning or source" aria-label="Search"><select id="lv" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><p class="count" id="cnt" aria-live="polite"></p><div class="grid" id="g"></div><dialog id="dlg"></dialog>';
+ const g=$('#g'),dlg=$('#dlg');
+ function draw(){
+  const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value;
+  const words=t=>String(t).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
+  const ws=(t)=>words(t).some(w=>w.startsWith(q));
+  const score=i=>{if(!q)return 1;
+   const nm=i.name.toLowerCase();
+   if(nm.startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;
+   if(q.length>=3){if(nm.includes(q))return 3;
+    if((i.kind||'').toLowerCase().includes(q)||i.source.text.toLowerCase().includes(q)||i.source.ref.toLowerCase().includes(q))return 2;
+    if([...i.steps,...i.benefits].join(' ').toLowerCase().includes(q))return 1}
+   return 0};
+  const items=D[kind].map(i=>[score(i),i]).filter(x=>x[0]>0&&(!lv||x[1].level===lv)).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  $('#cnt').textContent=items.length+' of '+D[kind].length+' shown'+(q?' for "'+$('#q').value.trim()+'"':'');
+  g.innerHTML='';
+  if(!items.length)g.innerHTML='<div class="card empty"><h3>No matches</h3><p>Nothing matches that search. Try a Sanskrit name such as Padma, or an English meaning such as lotus. Clear the search or level filter to see everything.</p></div>';
+  items.forEach(i=>{const c=el('article','card reveal in',(i.media?'<img class="thumb" loading="lazy" src="'+esc(i.media)+'" data-fb="'+esc(i.drawing||'')+'" alt="'+(i.kind_media==='photo'?'Image of ':'Diagram of ')+esc(i.name)+'">'+(i.approx?'<span class="tag approx">Approximate image</span>':''):'')+'<h3>'+esc(i.name)+'</h3><div class="dev">'+esc(i.dev)+'</div><p>'+esc(i.meaning)+'</p><span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.kind?'<span class="tag">'+esc(i.kind)+'</span>':'')+'<p class="src">'+esc(i.source.text)+'</p><button class="btn alt">Open</button>');
+   c.onclick=()=>open(i);g.appendChild(c)});
+ }
+ function open(i){
+  const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  dlg.innerHTML='<h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · '+esc(i.level)+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div>'+(i.media?'<figure class="mfig"><img src="'+esc(i.media)+'" data-fb="'+esc(i.drawing||'')+'" alt="'+(i.kind_media==='photo'?'Image of ':'Diagram of ')+esc(i.name)+'"><figcaption>'+(i.kind_media==='photo'?'AI-generated image (Figma). Generated images can get form or fingers wrong'+(i.approx?'; this one is approximate':'')+'. Follow the written steps and a teacher.':'Original stylised diagram. An approximation of the form; the glow marks where attention goes.')+'</figcaption></figure>':'<div class="media">Demo media slot</div>')+'<h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div><p><button class="btn" id="cl">Close</button></p>';
+  $('#cl').onclick=()=>dlg.close();dlg.showModal();
+ }
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $('#q').oninput=draw;$('#lv').onchange=draw;customSelect($('#lv'));draw();
+}
+function surya(D){
+ const S=D.surya,app=$('#app');let i=0,secs=20,left=secs,t=null,done=false,fin=false;
+ app.innerHTML='<div class="card timer lesson"><div class="lring"><div class="ringwrap"><svg class="rays" viewBox="-50 -50 100 100" aria-hidden="true" style="transform:none">'+Array.from({length:24},(_,k)=>'<path transform="rotate('+(k*15)+')" d="M-1.2 -47 L0 -50 L1.2 -47Z" fill="#e9b949"/>').join('')+'</svg><svg viewBox="0 0 120 120"><defs><linearGradient id="g"><stop offset="0" stop-color="#f29a2e"/><stop offset="1" stop-color="#6b1f2a"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="7"/><circle class="fg" id="ring" cx="60" cy="60" r="52" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><p class="big" id="clock"></p></div></div><div class="linfo"><div class="dots" id="dots"></div><img class="pfig" id="pfig" alt=""><h2 id="pose"></h2><div class="dev" id="dev"></div><p class="mantra" id="mantra"></p><p id="cue"></p><p><span class="tag" id="br"></span></p><p class="ctrl"><span class="lbl">Seconds per step</span> <select id="dur"><option>10</option><option selected>20</option><option>30</option><option>45</option></select></p><p class="btns"><button class="btn alt" id="prev">Previous</button> <button class="btn" id="go">Start</button> <button class="btn alt" id="next">Next</button></p></div></div><section class="sprog" id="sprog"></section><h2>The twelve steps</h2><div class="steps12" id="steps12"></div><p class="intro">'+esc(S.intro)+'</p><div class="warn"><ul>'+S.cautions.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></div>';
+ function show(){const s=S.steps[i];$('#pose').textContent=s.n+'. '+s.pose;$('#pfig').dataset.fb=s.fallback;$('#pfig').src=s.img;$('#pfig').alt='Illustration of '+s.pose;$('#dev').textContent=s.dev;$('#mantra').textContent=s.mantra;$('#cue').textContent=fin?'Round complete and logged. Rest and breathe.':done?(i===S.steps.length-1?'Final step complete. Press Finish round.':'Step complete. Press Next when you are ready.'):s.cue;$('#cue').classList.toggle('ok',done||fin);const nx=$('#next'),last=i===S.steps.length-1;nx.textContent=last?'Finish round':'Next';nx.disabled=last&&!done;nx.classList.toggle('pulse',done&&!fin);$('#go').textContent=t?'Pause':(done?'Repeat step':'Start');$('#br').textContent=s.breath;$('#clock').textContent=left;$('#ring').style.strokeDashoffset=326.7*(1-left/secs);
+  $('#dots').innerHTML=S.steps.map((x,k)=>'<span class="'+(k===i?'on':k<i?'done':'')+'">'+x.n+'</span>').join('');if(window.chips)chips()}
+ function stop(){clearInterval(t);t=null}
+ const SK='iks-surya-v1',td=()=>new Date().toISOString().slice(0,10);
+ let log;try{log=JSON.parse(localStorage.getItem(SK))||{}}catch(e){log={}}
+ function logRound(){log[td()]=(log[td()]||0)+1;try{localStorage.setItem(SK,JSON.stringify(log));const P=JSON.parse(localStorage.getItem('iks-planner-v1')||'{}');P.log=P.log||{};const d=P.log[td()]=P.log[td()]||{};d['Surya Namaskara (one round)']=true;localStorage.setItem('iks-planner-v1',JSON.stringify(P))}catch(e){}prog()}
+ function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=d.toISOString().slice(0,10);days.push([d.toLocaleDateString(undefined,{weekday:'short'}),log[key]||0])}
+  const tot=Object.values(log).reduce((a,b)=>a+b,0),mx=Math.max(1,...days.map(x=>x[1]));
+  $('#sprog').innerHTML='<div class="card stats"><div class="stat"><b>'+(log[td()]||0)+'</b>rounds today</div><div class="stat"><b>'+tot+'</b>rounds in total</div><div class="bars" aria-label="Rounds in the last 7 days">'+days.map(x=>'<div class="bar1" title="'+x[1]+' rounds"><i style="height:'+(8+x[1]/mx*52)+'px"></i><small>'+x[0]+'</small></div>').join('')+'</div></div><p class="src">A round is logged when the timer finishes step 12. It also ticks the Planner task for today. Saved only in this browser.</p>'}
+ function chips(){$('#steps12').innerHTML=S.steps.map((x,k)=>'<button class="step12'+(k===i?' cur':k<i?' past':'')+'" data-k="'+k+'"><span class="n">'+x.n+'</span><b>'+esc(x.pose)+'</b><span class="dev">'+esc(x.dev)+'</span><em>'+esc(x.sun)+'</em><small>'+esc(x.breath)+'</small></button>').join('');
+  document.querySelectorAll('.step12').forEach(b=>b.onclick=()=>{stop();done=false;fin=false;i=+b.dataset.k;left=secs;show();window.scrollTo({top:0,behavior:'smooth'})})}
+ function tick(){left--;if(left<=0){left=0;stop();done=true}show()}
+ $('#go').onclick=()=>{if(t){stop();show();return}if(fin){fin=false;i=0;left=secs}if(done){done=false;left=secs}if(left<=0)left=secs;show();t=setInterval(tick,1000);show()};
+ $('#next').onclick=()=>{if(i<S.steps.length-1){stop();i++;left=secs;done=false;show()}else if(done){stop();logRound();fin=true;done=false;i=0;left=secs;show()}};
+ $('#prev').onclick=()=>{if(i>0){stop();i--;left=secs;done=false;fin=false;show()}};
+ $('#dur').onchange=e=>{secs=+e.target.value;left=secs;done=false;show()};
+ customSelect($('#dur'),true);window.chips=chips;prog();const hm=/step-(\d+)/.exec(location.hash);if(hm)i=Math.min(11,Math.max(0,+hm[1]-1));show();
+}
+function sources(D){
+ $('#app').innerHTML=D.sources.map(s=>'<article class="card reveal" id="'+esc(s.id)+'"><h3>'+esc(s.title)+'</h3><p><i>'+esc(s.author)+'</i></p><span class="tag">'+esc(s.type)+'</span><p><b>Used for:</b> '+esc(s.use)+'</p><p class="src">'+esc(s.notes)+'</p></article>').join('')+'<p class="warn">This site paraphrases and organises practice information for study. It does not claim these ancient texts invented any modern technology. Practice images are AI-generated with the Figma image tool (see media/README.md), and some inside-the-body practices use original diagrams. Generated images can be imperfect; they are visual aids, not form references, and no third-party photos are used. Check an edition and a qualified teacher before practising.</p>';
+}
+function roadmap(D){
+ $('#app').innerHTML=D.roadmap.map(r=>'<article class="card reveal"><h3>'+esc(r.phase)+' <span class="tag">'+esc(r.status)+'</span></h3><ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>').join('');
+  $('#app').classList.add('timeline');
+}
+function planner(){
+ const K='iks-planner-v1',today=()=>new Date().toISOString().slice(0,10);
+ let st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}
+ st.log=st.log||{};st.tasks=st.tasks||['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+ const day=d=>st.log[d]||(st.log[d]={});
+ function streak(){let n=0,d=new Date();const f=x=>x.toISOString().slice(0,10),done=x=>Object.values(st.log[f(x)]||{}).some(Boolean);if(!done(d))d.setDate(d.getDate()-1);while(done(d)){n++;d.setDate(d.getDate()-1)}return n}
+ function best(){const ds=Object.keys(st.log).filter(k=>Object.values(st.log[k]).some(Boolean)).sort();let b=0,c=0,p=null;ds.forEach(k=>{const dt=new Date(k);c=p&&(dt-p)/864e5===1?c+1:1;b=Math.max(b,c);p=dt});return b}
+ function draw(){
+  const app=$('#app'),d=day(today());
+  const n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();let cal='';
+  for(let k=1;k<=days;k++){const key=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(k).padStart(2,'0');cal+='<div class="'+(Object.values(st.log[key]||{}).some(Boolean)?'y':'')+'">'+k+'</div>'}
+  app.innerHTML='<div class="card stats"><div class="stat"><b>'+streak()+'</b>day streak</div><div class="stat"><b>'+best()+'</b>best streak</div><div class="stat"><b>'+Object.values(d).filter(Boolean).length+'/'+st.tasks.length+'</b>done today</div></div><h2>Today</h2><div id="tl"></div><form id="f" class="tools"><input id="nt" type="text" placeholder="Add a practice" aria-label="New practice" style="padding:9px 12px;border:1px solid #cdb27c;border-radius:8px"><button class="btn">Add</button></form><h2>This month</h2><div class="cal">'+cal+'</div><p><button class="btn alt" id="rs">Reset all data</button></p><p class="src">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>';
+  const tl=$('#tl');st.tasks.forEach((t,k)=>{const r=el('label','task','<input type="checkbox"'+(d[t]?' checked':'')+'> <span style="flex:1">'+esc(t)+'</span><button type="button" class="btn alt" aria-label="Remove '+esc(t)+'">×</button>');
+   r.querySelector('input').onchange=e=>{d[t]=e.target.checked;save();draw()};
+   r.querySelector('button').onclick=e=>{e.preventDefault();st.tasks.splice(k,1);save();draw()};tl.appendChild(r)});
+  $('#f').onsubmit=e=>{e.preventDefault();const v=$('#nt').value.trim();if(v&&!st.tasks.includes(v)){st.tasks.push(v);save();draw()}};
+  $('#rs').onclick=()=>{if(confirm('Delete all planner data?')){st={};localStorage.removeItem(K);st.log={};st.tasks=['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];draw()}};
+ }
+ draw();
+}
+})();

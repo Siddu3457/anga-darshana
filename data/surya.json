@@ -1,0 +1,142 @@
+{
+ "intro": "Surya Namaskara (sun salutation) pairs twelve postures with twelve traditional names of the sun. The mantras are old; the specific twelve-posture flow is a modern codification of the early 20th century, so treat it as a living practice rather than a verse from a classical text.",
+ "steps": [
+  {
+   "n": 1,
+   "pose": "Pranamasana",
+   "dev": "प्रणामासन",
+   "mantra": "Om Mitraya Namah",
+   "cue": "Stand tall, palms together at the chest. Breathe out.",
+   "breath": "Exhale",
+   "sun": "Mitra",
+   "img": "media/photos/surya/pranamasana.jpg",
+   "fallback": "media/surya/pranamasana.svg"
+  },
+  {
+   "n": 2,
+   "pose": "Hasta Uttanasana",
+   "dev": "हस्तउत्तानासन",
+   "mantra": "Om Ravaye Namah",
+   "cue": "Raise the arms overhead and arch back gently from the upper back.",
+   "breath": "Inhale",
+   "sun": "Ravi",
+   "img": "media/photos/surya/hasta-uttanasana.jpg",
+   "fallback": "media/surya/hasta-uttanasana.svg"
+  },
+  {
+   "n": 3,
+   "pose": "Padahastasana",
+   "dev": "पादहस्तासन",
+   "mantra": "Om Suryaya Namah",
+   "cue": "Fold forward from the hips, hands toward the floor; bend the knees if needed.",
+   "breath": "Exhale",
+   "sun": "Surya",
+   "img": "media/photos/surya/padahastasana.jpg",
+   "fallback": "media/surya/padahastasana.svg"
+  },
+  {
+   "n": 4,
+   "pose": "Ashwa Sanchalanasana",
+   "dev": "अश्वसञ्चालनासन",
+   "mantra": "Om Bhanave Namah",
+   "cue": "Step the right leg back into a low lunge, chest lifted.",
+   "breath": "Inhale",
+   "sun": "Bhanu",
+   "img": "media/photos/surya/ashwa-sanchalanasana.jpg",
+   "fallback": "media/surya/ashwa-sanchalanasana.svg"
+  },
+  {
+   "n": 5,
+   "pose": "Parvatasana",
+   "dev": "पर्वतासन",
+   "mantra": "Om Khagaya Namah",
+   "cue": "Step the other leg back and lift the hips into an inverted V.",
+   "breath": "Exhale",
+   "sun": "Khaga",
+   "img": "media/photos/surya/parvatasana.jpg",
+   "fallback": "media/surya/parvatasana.svg"
+  },
+  {
+   "n": 6,
+   "pose": "Ashtanga Namaskara",
+   "dev": "अष्टाङ्गनमस्कार",
+   "mantra": "Om Pushne Namah",
+   "cue": "Lower knees, chest and chin to the floor, hips lifted.",
+   "breath": "Hold breath out",
+   "sun": "Pushan",
+   "img": "media/photos/surya/ashtanga-namaskara.jpg",
+   "fallback": "media/surya/ashtanga-namaskara.svg"
+  },
+  {
+   "n": 7,
+   "pose": "Bhujangasana",
+   "dev": "भुजङ्गासन",
+   "mantra": "Om Hiranyagarbhaya Namah",
+   "cue": "Slide forward and lift the chest into a gentle cobra; keep elbows soft.",
+   "breath": "Inhale",
+   "sun": "Hiranyagarbha",
+   "img": "media/photos/surya/bhujangasana.jpg",
+   "fallback": "media/surya/bhujangasana.svg"
+  },
+  {
+   "n": 8,
+   "pose": "Parvatasana",
+   "dev": "पर्वतासन",
+   "mantra": "Om Marichaye Namah",
+   "cue": "Tuck the toes and lift the hips back into the inverted V.",
+   "breath": "Exhale",
+   "sun": "Marichi",
+   "img": "media/photos/surya/parvatasana.jpg",
+   "fallback": "media/surya/parvatasana.svg"
+  },
+  {
+   "n": 9,
+   "pose": "Ashwa Sanchalanasana",
+   "dev": "अश्वसञ्चालनासन",
+   "mantra": "Om Adityaya Namah",
+   "cue": "Step the right foot forward between the hands into the lunge, other knee down.",
+   "breath": "Inhale",
+   "sun": "Aditya",
+   "img": "media/photos/surya/ashwa-sanchalanasana.jpg",
+   "fallback": "media/surya/ashwa-sanchalanasana.svg"
+  },
+  {
+   "n": 10,
+   "pose": "Padahastasana",
+   "dev": "पादहस्तासन",
+   "mantra": "Om Savitre Namah",
+   "cue": "Bring the back foot forward and fold over the legs.",
+   "breath": "Exhale",
+   "sun": "Savitr",
+   "img": "media/photos/surya/padahastasana.jpg",
+   "fallback": "media/surya/padahastasana.svg"
+  },
+  {
+   "n": 11,
+   "pose": "Hasta Uttanasana",
+   "dev": "हस्तउत्तानासन",
+   "mantra": "Om Arkaya Namah",
+   "cue": "Rise with a long spine, arms overhead, gentle back bend.",
+   "breath": "Inhale",
+   "sun": "Arka",
+   "img": "media/photos/surya/hasta-uttanasana.jpg",
+   "fallback": "media/surya/hasta-uttanasana.svg"
+  },
+  {
+   "n": 12,
+   "pose": "Pranamasana",
+   "dev": "प्रणामासन",
+   "mantra": "Om Bhaskaraya Namah",
+   "cue": "Return to standing, palms together, and rest in stillness.",
+   "breath": "Exhale",
+   "sun": "Bhaskara",
+   "img": "media/photos/surya/pranamasana.jpg",
+   "fallback": "media/surya/pranamasana.svg"
+  }
+ ],
+ "cautions": [
+  "Skip or modify with back, wrist or knee injury, high blood pressure, or pregnancy; ask a teacher.",
+  "Move at your own pace; the timer is a guide, not a target.",
+  "Repeat on the other side (swap the leg in steps 4 and 9) for a full round."
+ ]
+}

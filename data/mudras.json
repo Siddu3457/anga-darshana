@@ -1,0 +1,423 @@
+[
+ {
+  "id": "maha-mudra",
+  "name": "Maha Mudra",
+  "dev": "महामुद्रा",
+  "kind": "Yogic seal",
+  "meaning": "Great seal",
+  "level": "Intermediate",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Sit with the left heel at the perineum, right leg extended.",
+   "Inhale, fold forward and hold the right big toe.",
+   "Hold the breath only briefly and comfortably; release and repeat on the other side."
+  ],
+  "benefits": [
+   "Stretches the back of the legs and spine",
+   "Traditionally praised for vitality"
+  ],
+  "cautions": [
+   "Avoid breath retention with hypertension or heart conditions",
+   "Learn breath-holding from a teacher"
+  ],
+  "media": "media/photos/mudras/maha-mudra.jpg",
+  "drawing": "media/mudras/maha-mudra.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "maha-bandha",
+  "name": "Maha Bandha",
+  "dev": "महाबन्ध",
+  "kind": "Yogic lock",
+  "meaning": "Great lock",
+  "level": "Advanced",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Sit in a heel-to-perineum seat.",
+   "Apply the three locks (Mula, Uddiyana, Jalandhara) in sequence.",
+   "Release in reverse order and breathe normally."
+  ],
+  "benefits": [
+   "Integrates the three bandhas",
+   "Practice of awareness and control"
+  ],
+  "cautions": [
+   "Advanced; learn the individual locks first",
+   "Avoid in pregnancy and with hypertension"
+  ],
+  "media": "media/mudras/maha-bandha.svg",
+  "drawing": "media/mudras/maha-bandha.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "uddiyana-bandha",
+  "name": "Uddiyana Bandha",
+  "dev": "उड्डीयानबन्ध",
+  "kind": "Yogic lock",
+  "meaning": "Abdominal upward lock",
+  "level": "Intermediate",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Stand with knees slightly bent, hands on the thighs.",
+   "Exhale fully.",
+   "Without inhaling, draw the abdomen in and up beneath the ribs.",
+   "Hold briefly, release slowly, then inhale."
+  ],
+  "benefits": [
+   "Tones the abdominal muscles",
+   "Teaches control of the diaphragm"
+  ],
+  "cautions": [
+   "Practise on an empty stomach",
+   "Avoid in pregnancy, menstruation, hernia, ulcers or heart conditions"
+  ],
+  "media": "media/mudras/uddiyana-bandha.svg",
+  "drawing": "media/mudras/uddiyana-bandha.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "jalandhara-bandha",
+  "name": "Jalandhara Bandha",
+  "dev": "जालन्धरबन्ध",
+  "kind": "Yogic lock",
+  "meaning": "Throat lock",
+  "level": "Intermediate",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Sit upright.",
+   "Inhale, then lower the chin toward the chest while lifting the sternum.",
+   "Hold comfortably, then raise the head and exhale."
+  ],
+  "benefits": [
+   "Part of classical pranayama practice",
+   "Encourages a calm, steady breath"
+  ],
+  "cautions": [
+   "Avoid with neck problems, vertigo or high blood pressure",
+   "Hold only briefly"
+  ],
+  "media": "media/mudras/jalandhara-bandha.svg",
+  "drawing": "media/mudras/jalandhara-bandha.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "mula-bandha",
+  "name": "Mula Bandha",
+  "dev": "मूलबन्ध",
+  "kind": "Yogic lock",
+  "meaning": "Root lock",
+  "level": "Intermediate",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Sit in a stable seat.",
+   "Gently contract and lift the pelvic floor muscles.",
+   "Hold with natural breathing, then release fully."
+  ],
+  "benefits": [
+   "Builds awareness of the pelvic floor",
+   "Supports steady posture"
+  ],
+  "cautions": [
+   "Do not over-clench; keep the contraction soft",
+   "Seek guidance if pregnant or recovering from surgery"
+  ],
+  "media": "media/mudras/mula-bandha.svg",
+  "drawing": "media/mudras/mula-bandha.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "viparita-karani",
+  "name": "Viparita Karani",
+  "dev": "विपरीतकरणी",
+  "kind": "Yogic seal",
+  "meaning": "Inverted action",
+  "level": "Beginner",
+  "source": {
+   "text": "Hatha Yoga Pradipika",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Lie on the back with hips near a wall.",
+   "Lift the legs up the wall, hips supported by a folded blanket.",
+   "Rest the arms by the sides and breathe slowly for 3 to 10 minutes."
+  ],
+  "benefits": [
+   "Restful, gently inverted position",
+   "Relieves tired legs"
+  ],
+  "cautions": [
+   "Avoid with glaucoma, severe hypertension or during menstruation",
+   "Come out slowly"
+  ],
+  "media": "media/photos/mudras/viparita-karani.jpg",
+  "drawing": "media/mudras/viparita-karani.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "shambhavi-mudra",
+  "name": "Shambhavi Mudra",
+  "dev": "शाम्भवीमुद्रा",
+  "kind": "Gaze practice",
+  "meaning": "Seal of Shambhu (Shiva)",
+  "level": "Intermediate",
+  "source": {
+   "text": "Hatha Yoga Pradipika; Gheranda Samhita",
+   "ref": "HYP Ch. 4 and Gheranda Samhita Ch. 3 mention it"
+  },
+  "steps": [
+   "Sit comfortably with the spine upright.",
+   "Gaze softly at the space between the eyebrows without strain.",
+   "Stay briefly, then close the eyes and rest."
+  ],
+  "benefits": [
+   "Trains steady attention",
+   "Settles wandering thoughts"
+  ],
+  "cautions": [
+   "Stop if the eyes ache or headache starts",
+   "Avoid with eye conditions"
+  ],
+  "media": "media/mudras/shambhavi-mudra.svg",
+  "drawing": "media/mudras/shambhavi-mudra.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "ashwini-mudra",
+  "name": "Ashwini Mudra",
+  "dev": "अश्विनीमुद्रा",
+  "kind": "Yogic seal",
+  "meaning": "Horse seal",
+  "level": "Beginner",
+  "source": {
+   "text": "Gheranda Samhita",
+   "ref": "Ch. 3, mudra section"
+  },
+  "steps": [
+   "Sit comfortably.",
+   "Contract the anal sphincter rhythmically, as a horse does.",
+   "Release; repeat 10 to 20 times at an easy pace."
+  ],
+  "benefits": [
+   "Awareness of pelvic floor muscles",
+   "Preparation for Mula Bandha"
+  ],
+  "cautions": [
+   "Do not strain",
+   "Seek guidance after surgery or in pregnancy"
+  ],
+  "media": "media/mudras/ashwini-mudra.svg",
+  "drawing": "media/mudras/ashwini-mudra.svg",
+  "kind_media": "drawing"
+ },
+ {
+  "id": "pataka",
+  "name": "Pataka",
+  "dev": "पताका",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Flag",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta (single-hand gestures)"
+  },
+  "steps": [
+   "Extend the fingers together and straight.",
+   "Fold the thumb inward against the palm side.",
+   "Hold the palm facing forward, wrist relaxed."
+  ],
+  "benefits": [
+   "Teaches precise hand placement in dance",
+   "Used to denote clouds, forest, river, blessing and more"
+  ],
+  "cautions": [
+   "Keep the wrist and fingers relaxed",
+   "Meaning varies by dance style and text"
+  ],
+  "media": "media/photos/mudras/pataka.jpg",
+  "drawing": "media/mudras/pataka.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "tripataka",
+  "name": "Tripataka",
+  "dev": "त्रिपताका",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Three-part flag",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta"
+  },
+  "steps": [
+   "Start from Pataka.",
+   "Bend the ring finger.",
+   "Hold with other fingers extended."
+  ],
+  "benefits": [
+   "Used for a crown, tree, lamp and more in classical dance",
+   "Develops finger independence"
+  ],
+  "cautions": [
+   "Do not force the ring finger; keep it relaxed",
+   "Meaning varies by style"
+  ],
+  "media": "media/photos/mudras/tripataka.jpg",
+  "drawing": "media/mudras/tripataka.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "ardhachandra",
+  "name": "Ardhachandra",
+  "dev": "अर्धचन्द्र",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Half moon",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta"
+  },
+  "steps": [
+   "Start from Pataka.",
+   "Open the thumb outward from the palm.",
+   "Hold the hand with the fingers together."
+  ],
+  "benefits": [
+   "Used for the moon, a plate, a waist and more in dance",
+   "Trains thumb control"
+  ],
+  "cautions": [
+   "Relax the fingers",
+   "Keep movement gentle"
+  ],
+  "media": "media/photos/mudras/ardhachandra.jpg",
+  "drawing": "media/mudras/ardhachandra.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "mushti",
+  "name": "Mushti",
+  "dev": "मुष्टि",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Fist",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta"
+  },
+  "steps": [
+   "Curl the fingers into the palm.",
+   "Place the thumb over the middle finger.",
+   "Hold firmly but without tension."
+  ],
+  "benefits": [
+   "Used for steadiness, grip and holding in dance",
+   "Builds hand control"
+  ],
+  "cautions": [
+   "Do not clench painfully",
+   "Release between holds"
+  ],
+  "media": "media/photos/mudras/mushti.jpg",
+  "drawing": "media/mudras/mushti.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "shikhara",
+  "name": "Shikhara",
+  "dev": "शिखर",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Peak",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta"
+  },
+  "steps": [
+   "Make a fist (Mushti).",
+   "Raise the thumb upward.",
+   "Hold with the thumb straight and steady."
+  ],
+  "benefits": [
+   "Used for a bow, a pillar and more in dance",
+   "Trains thumb isolation"
+  ],
+  "cautions": [
+   "Keep the wrist relaxed",
+   "Meaning varies by style"
+  ],
+  "media": "media/photos/mudras/shikhara.jpg",
+  "drawing": "media/mudras/shikhara.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "anjali",
+  "name": "Anjali",
+  "dev": "अञ्जलि",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Salutation",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Samyuta hasta (double-hand gestures)"
+  },
+  "steps": [
+   "Bring both palms together at the chest.",
+   "Press evenly, fingers pointing up.",
+   "Lower the shoulders and breathe quietly."
+  ],
+  "benefits": [
+   "Gesture of greeting and respect",
+   "Centres attention at the start of practice"
+  ],
+  "cautions": [
+   "Keep the shoulders relaxed",
+   "Natural practice; no special cautions"
+  ],
+  "media": "media/photos/mudras/anjali.jpg",
+  "drawing": "media/mudras/anjali.svg",
+  "kind_media": "photo"
+ },
+ {
+  "id": "suchi",
+  "name": "Suchi",
+  "dev": "सूची",
+  "kind": "Hand gesture (hasta)",
+  "meaning": "Needle",
+  "level": "Beginner",
+  "source": {
+   "text": "Natyashastra",
+   "ref": "Ch. 9, Asamyuta hasta"
+  },
+  "steps": [
+   "Make a fist (Mushti).",
+   "Extend the index finger straight upward.",
+   "Keep the thumb over the middle finger and the wrist relaxed."
+  ],
+  "benefits": [
+   "Used for the number one, pointing and a needle in dance",
+   "Trains finger isolation"
+  ],
+  "cautions": [
+   "Do not stiffen the extended finger",
+   "Meaning varies by style"
+  ],
+  "media": "media/photos/mudras/suchi.jpg",
+  "drawing": "media/mudras/suchi.svg",
+  "kind_media": "photo"
+ }
+]
