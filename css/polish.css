@@ -60,3 +60,10 @@ dialog.closing::backdrop{animation:bdout .2s ease forwards}
 body[data-page=library] .tools{position:sticky;top:58px;z-index:15;background:linear-gradient(180deg,#fbf3e2f2,#fbf3e2e0);backdrop-filter:blur(8px);padding:10px 12px;margin:0 -12px 18px;border-radius:14px;box-shadow:0 6px 18px #6b1f2a14}
 .empty{text-align:center;padding:40px 20px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){main,.hero .mand,.hero::after,.lesson *,dialog,.dcont>*,.grid>.card,img.shim,img.ld{animation:none!important}.sprogress{display:none}}
+
+/* never crop pictures: show the whole image */
+.gal{justify-content:center}
+.gmain{flex:none;display:block}
+.gmain img{flex:none;height:auto;width:100%;aspect-ratio:4/3;max-height:calc(94vh - 190px);object-fit:contain;background:linear-gradient(180deg,#fff8e8,#f4e7c6)}
+.lesson .pfig{object-fit:contain;background:linear-gradient(180deg,#fff8e8,#f4e7c6)}
+@media(min-width:1101px){.dg{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
