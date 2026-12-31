@@ -285,3 +285,6 @@ dialog{max-width:1400px;width:96%;max-height:94vh}
 /* detail dialog v3: single column on the right, scrolls if long */
 .dbody{grid-template-columns:1fr}
 @media(min-width:821px){.dcont{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#f29a2e #f1e6cb}.dcont::-webkit-scrollbar{width:8px}.dcont::-webkit-scrollbar-track{background:#f1e6cb;border-radius:8px}.dcont::-webkit-scrollbar-thumb{background:#f29a2e;border-radius:8px}}
+
+/* drawn diagrams: show whole drawing, never crop */
+.thumb[src$=".svg"],.gmain img[src$=".svg"],.gt img[src$=".svg"]{object-fit:contain;background:var(--cream-d,#f1e6cb)}
