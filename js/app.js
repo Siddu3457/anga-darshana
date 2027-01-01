@@ -63,11 +63,17 @@ function library(D){
   items.forEach(i=>{const c=el('article','card reveal in',(i.media?'<img class="thumb" loading="lazy" src="'+esc(i.media)+'" data-fb="'+esc(i.drawing||'')+'" alt="'+(i.kind_media==='photo'?'Image of ':'Diagram of ')+esc(i.name)+'">'+(i.approx?'<span class="tag approx">Approximate image</span>':''):'')+'<h3>'+esc(i.name)+'</h3><div class="dev">'+esc(i.dev)+'</div><p>'+esc(i.meaning)+'</p><span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.kind?'<span class="tag">'+esc(i.kind)+'</span>':'')+'<p class="src">'+esc(i.source.text)+'</p><button class="btn alt">Open</button>');
    c.onclick=()=>open(i);g.appendChild(c)});
  }
+ function printCard(i){
+  const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  let pc=$('#printcard');if(!pc){pc=document.createElement('div');pc.id='printcard';document.body.appendChild(pc)}
+  pc.innerHTML='<h1>'+esc(i.name)+' <small>'+esc(i.dev)+'</small></h1><p>'+esc(i.meaning)+' · '+esc(i.level)+'</p><img src="'+esc(i.media)+'" alt=""><p class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</p><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3>'+li(i.cautions)+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3>'+li(i.contra):'')+'<p class="src">Educational only, not medical advice. Amrita Darshanam.</p>';
+  const im=pc.querySelector('img'),go=()=>setTimeout(()=>window.print(),50);
+  if(im.complete)go();else{im.onload=go;im.onerror=go}}
  function open(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const V=(i.views&&i.views.length)?i.views:[{src:i.media,label:'Main view'}];
   const cap=v=>v.src.endsWith('.svg')?'Original stylised diagram. An approximation; the glow marks where attention goes.':'AI-generated image (Figma). Generated images can get form or fingers wrong'+(i.approx?'; this one is approximate':'')+(i.posture_only?'. It shows the outer posture only; the lock itself is internal':'')+'. Follow the written steps and a teacher.';
-  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div></div></div></div></div>';
+  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
   const gm=$('#gm');
   const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').textContent=v.label+'. '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
   dlg.querySelectorAll('.gt').forEach(b=>b.onclick=()=>show(+b.dataset.k));
@@ -75,11 +81,14 @@ function library(D){
   gm.style.cursor=V.length>1?'pointer':'default';
   gm.onerror=()=>{if(i.drawing&&!gm.dataset.done){gm.dataset.done=1;gm.src=i.drawing}};
   show(0);
-  $('#cl').onclick=()=>dlg.close();$('#gp').onclick=()=>{dlg.close();setTimeout(()=>window.IKSGuide&&window.IKSGuide.open([i]),220)};
+  $('#cl').onclick=()=>dlg.close();$('#shr').onclick=async()=>{const u=location.href.split('#')[0]+'#p='+i.id,m=$('#shm');try{if(navigator.share){await navigator.share({title:i.name+' · Amrita Darshanam',url:u});return}await navigator.clipboard.writeText(u);m.textContent='Link copied'}catch(e){m.textContent=u}setTimeout(()=>m.textContent='',4000)};
+  $('#prt').onclick=()=>printCard(i);
+  $('#gp').onclick=()=>{dlg.close();setTimeout(()=>window.IKSGuide&&window.IKSGuide.open([i]),220)};
   dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.dcont').scrollTop=0;
  }
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
  $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();
+ const hp=/p=([a-z0-9-]+)/.exec(location.hash);if(hp){const f=D.asanas.concat(D.mudras).find(x=>x.id===hp[1]);if(f){if(D.mudras.includes(f)){kind='mudras';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));draw()}setTimeout(()=>open(f),150)}}
 }
 function surya(D){
  const S=D.surya,app=$('#app');let i=0,secs=20,left=secs,t=null,done=false,fin=false;
