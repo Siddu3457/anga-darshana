@@ -155,4 +155,4 @@ function planner(){
  draw();
 }
 })();
-;(function(){var h=document.head;['polish','home','lightbox','guided','routines'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
+;(function(){var h=document.head;['polish','home','lightbox','guided','routines','pwa'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
