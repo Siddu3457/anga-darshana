@@ -1,0 +1,22 @@
+/* Accessibility refinements: text contrast, focus rings, screen-reader helpers, reduced motion. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Darker orange for small text on cream surfaces (light theme): at least 4.5:1 */
+html[data-theme=light] .card .dev,html[data-theme=light] .mantra,html[data-theme=light] .step12 .dev,html[data-theme=light] .lesson .linfo .dev,html[data-theme=light] .dcont .dev{color:#9c5505}
+/* White on saffron was 2.2:1; use the dark maroon on the numbered badges */
+.hn{color:var(--maroon-d)}
+/* Step numbers on the twelve-step cards */
+html[data-theme=light] .step12 .n{color:#8a6a2a}
+html[data-theme=dark] .step12 .n{color:#b89a7a}
+/* Planner weekday letters */
+.yw{color:var(--maroon-d);opacity:1}
+html[data-theme=dark] .yw{color:var(--cream)}
+
+/* Focus rings that stay visible in both themes */
+input:focus-visible,select:focus-visible,textarea:focus-visible,.cs-btn:focus-visible{outline:3px solid var(--saffron-d);outline-offset:2px}
+html[data-theme=dark] :focus-visible,html[data-theme=dark] input:focus-visible,html[data-theme=dark] .cs-btn:focus-visible{outline-color:var(--gold)}
+.cs-list li.hl{outline:2px solid var(--saffron-d);outline-offset:-2px}
+html[data-theme=dark] .cs-list li.hl{outline-color:var(--gold)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.sprogress{transition:none!important}}
+@media (forced-colors:active){.cs-btn,.btn,.card{border:1px solid ButtonText}.cs-list li[aria-selected=true]{outline:2px solid Highlight}}

@@ -15,19 +15,38 @@ const logo='<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="12" fil
 const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));setTimeout(()=>document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in')),1500)};
 window.addEventListener('load',()=>{document.querySelectorAll('[data-mandala]').forEach(h=>h.insertAdjacentHTML('afterbegin',mandala()));const sh=$('[data-sun]');if(sh)sh.insertAdjacentHTML('afterbegin',sun());setTimeout(reveal,50)});
 
+const TH=p=>(typeof p==='string'&&/^media\/photos\/.+\.jpg$/.test(p))?p.replace('media/photos/','media/thumbs/'):p;
+let CSN=0;
 function customSelect(sel,forceUp){
- const w=el('div','cs'),b=el('button','cs-btn'),ul=el('ul','cs-list');b.type='button';b.setAttribute('aria-haspopup','listbox');ul.setAttribute('role','listbox');
- sel.parentNode.insertBefore(w,sel);w.append(sel,b,ul);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');sel.disabled=false;
+ const n=++CSN,w=el('div','cs'),b=el('button','cs-btn'),ul=el('ul','cs-list'),lb=el('span','sr-only',esc(sel.getAttribute('aria-label')||''));
+ b.type='button';b.id='cs-b'+n;lb.id='cs-l'+n;ul.id='cs-u'+n;let hi=-1,ty='',tt=0;
+ b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',ul.id);b.setAttribute('aria-labelledby',lb.id+' '+b.id);
+ ul.setAttribute('role','listbox');ul.setAttribute('aria-labelledby',lb.id);
+ sel.parentNode.insertBefore(w,sel);w.append(sel,lb,b,ul);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');sel.disabled=false;
  const lab=()=>{b.textContent=sel.options[sel.selectedIndex].textContent};
- Array.from(sel.options).forEach((o,k)=>{const li=el('li',null,esc(o.textContent));li.setAttribute('role','option');li.onclick=()=>{sel.selectedIndex=k;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();w.classList.remove('open')};ul.appendChild(li)});
+ const isOpen=()=>w.classList.contains('open');
+ const mark=k=>{hi=k;Array.from(ul.children).forEach((li,j)=>li.classList.toggle('hl',j===k));if(k>=0){b.setAttribute('aria-activedescendant',ul.children[k].id);ul.children[k].scrollIntoView({block:'nearest'})}else b.removeAttribute('aria-activedescendant')};
+ const setOpen=o=>{document.querySelectorAll('.cs.open').forEach(x=>{if(x!==w)x.classList.remove('open')});w.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');if(o){const r=b.getBoundingClientRect();w.classList.toggle('up',!!forceUp||(innerHeight-r.bottom<280&&r.top>280));mark(sel.selectedIndex)}else mark(-1)};
+ const pick=k=>{sel.selectedIndex=k;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()};
+ Array.from(sel.options).forEach((o,k)=>{const li=el('li',null,esc(o.textContent));li.id='cs-o'+n+'-'+k;li.setAttribute('role','option');li.onclick=()=>{pick(k);setOpen(false);b.focus()};ul.appendChild(li)});
+ ul.addEventListener('mousedown',e=>e.preventDefault());
  function sync(){lab();Array.from(ul.children).forEach((li,k)=>li.setAttribute('aria-selected',k===sel.selectedIndex))}
  sel._sync=sync;
- b.onclick=e=>{e.stopPropagation();const o=!w.classList.contains('open');document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open'));if(o){w.classList.add('open');const r=b.getBoundingClientRect();w.classList.toggle('up',forceUp||(innerHeight-r.bottom<280&&r.top>280))}};
- b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=sel.selectedIndex+(e.key==='ArrowDown'?1:-1);if(n>=0&&n<sel.options.length){sel.selectedIndex=n;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}}else if(e.key==='Escape')w.classList.remove('open')};
+ b.onclick=e=>{e.stopPropagation();setOpen(!isOpen())};
+ b.onkeydown=e=>{
+  const last=sel.options.length-1,k=e.key;
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();const d=k==='ArrowDown'?1:-1;
+   if(isOpen())mark(Math.max(0,Math.min(last,(hi<0?sel.selectedIndex:hi)+d)));
+   else{const m=sel.selectedIndex+d;if(m>=0&&m<=last)pick(m)}}
+  else if(k==='Home'||k==='End'){e.preventDefault();const m=k==='Home'?0:last;if(isOpen())mark(m);else pick(m)}
+  else if((k==='Enter'||k===' ')&&isOpen()){e.preventDefault();if(hi>=0)pick(hi);setOpen(false)}
+  else if(k==='Escape'&&isOpen()){e.preventDefault();e.stopPropagation();setOpen(false)}
+  else if(k==='Tab'&&isOpen())setOpen(false);
+  else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&k!==' '){const now=Date.now();ty=(now-tt>700?'':ty)+k.toLowerCase();tt=now;const m=Array.from(sel.options).findIndex(o=>o.textContent.trim().toLowerCase().startsWith(ty));if(m>=0){if(isOpen())mark(m);else pick(m)}}};
  sync();
 }
 window.IKS_customSelect=customSelect;
-document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open')));
+document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>{x.classList.remove('open');const bb=x.querySelector('.cs-btn');if(bb){bb.setAttribute('aria-expanded','false');bb.removeAttribute('aria-activedescendant')}}));
 const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['routines.html','Routines'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
 const here=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin','<a class="skip" href="#main">Skip to content</a><header class="site"><div class="bar"><a class="brand" href="index.html">'+logo+'Amrita <span>Darshanam</span></a><nav aria-label="Main">'+pages.map(p=>'<a href="'+p[0]+'"'+(p[0]===here?' aria-current="page"':'')+'>'+p[1]+'</a>').join('')+'</nav></div></header>');
@@ -48,36 +67,39 @@ function library(D){
  const g=$('#g'),dlg=$('#dlg');
 
  function draw(){
-  const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value,gf=$('#gf').value,bf=$('#bf').value;
-  const words=t=>String(t).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
-  const ws=(t)=>words(t).some(w=>w.startsWith(q));
+  const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const q=norm($('#q').value.trim()),lv=$('#lv').value,gf=$('#gf').value,bf=$('#bf').value;
+  const T=s=>(window.IKSI18N?window.IKSI18N.tr(String(s)):String(s));
+  const words=t=>norm(t).split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean);
+  const both=s=>[s,T(s)];
+  const ws=t=>both(t).some(x=>words(x).some(w=>w.startsWith(q)));
+  const has=t=>both(t).some(x=>norm(x).includes(q));
   const score=i=>{if(!q)return 1;
-   const nm=i.name.toLowerCase();
-   if(nm.startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;if((i.body||[]).some(b=>b.startsWith(q)))return 4;
-   if(q.length>=3){if(nm.includes(q))return 3;
-    if((i.kind||'').toLowerCase().includes(q)||i.source.text.toLowerCase().includes(q)||i.source.ref.toLowerCase().includes(q))return 2;
-    if([...i.steps,...i.benefits].join(' ').toLowerCase().includes(q))return 1}
+   if(norm(i.name).startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;if((i.body||[]).some(ws))return 4;
+   if(q.length>=3||/[^\x00-\x7f]/.test(q)){if(has(i.name))return 3;
+    if(has(i.kind||'')||has(i.source.text)||has(i.source.ref))return 2;
+    if([...i.steps,...i.benefits].some(has))return 1}
    return 0};
   const items=D[kind].map(i=>[score(i),i]).filter(x=>x[0]>0&&(!lv||x[1].level===lv)&&(!gf||(x[1].goals||[]).includes(gf))&&(!bf||(x[1].body||[]).includes(bf))).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   $('#cnt').textContent=items.length+' of '+D[kind].length+' shown'+(q?' for "'+$('#q').value.trim()+'"':'');
   g.innerHTML='';
   if(!items.length)g.innerHTML='<div class="card empty"><h3>No matches</h3><p>Nothing matches that search. Try a Sanskrit name such as Padma, or an English meaning such as lotus. Clear the search or level filter to see everything.</p></div>';
-  items.forEach(i=>{const c=el('article','card reveal in',(i.media?'<img class="thumb" loading="lazy" src="'+esc(i.media)+'" data-fb="'+esc(i.drawing||'')+'" alt="'+(i.kind_media==='photo'?'Image of ':'Diagram of ')+esc(i.name)+'">'+(i.approx?'<span class="tag approx">Approximate image</span>':''):'')+'<h3>'+esc(i.name)+'</h3><div class="dev">'+esc(i.dev)+'</div><p>'+esc(i.meaning)+'</p><span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.kind?'<span class="tag">'+esc(i.kind)+'</span>':'')+'<p class="src">'+esc(i.source.text)+'</p><button class="btn alt">Open</button>');
+  items.forEach(i=>{const c=el('article','card reveal in',(i.media?'<img class="thumb" loading="lazy" decoding="async" src="'+esc(TH(i.media))+'"'+(TH(i.media)!==i.media?' srcset="'+esc(TH(i.media))+' 480w, '+esc(i.media)+' 960w" sizes="(max-width:640px) 92vw, 340px"':'')+' data-fb="'+esc(i.drawing||'')+'" alt="'+(i.kind_media==='photo'?'Image of ':'Diagram of ')+esc(i.name)+'">'+(i.approx?'<span class="tag approx">Approximate image</span>':''):'')+'<h3>'+esc(i.name)+'</h3><div class="dev">'+esc(i.dev)+'</div><p>'+esc(i.meaning)+'</p><span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.kind?'<span class="tag">'+esc(i.kind)+'</span>':'')+'<p class="src">'+esc(i.source.text)+'</p><button class="btn alt">Open</button>');
    c.onclick=()=>open(i);g.appendChild(c)});
  }
  function printCard(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   let pc=$('#printcard');if(!pc){pc=document.createElement('div');pc.id='printcard';document.body.appendChild(pc)}
-  pc.innerHTML='<h1>'+esc(i.name)+' <small>'+esc(i.dev)+'</small></h1><p>'+esc(i.meaning)+' · '+esc(i.level)+'</p><img src="'+esc(i.media)+'" alt=""><p class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</p><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3>'+li(i.cautions)+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3>'+li(i.contra):'')+'<p class="src">Educational only, not medical advice. Amrita Darshanam.</p>';
+  pc.innerHTML='<h1>'+esc(i.name)+' <small>'+esc(i.dev)+'</small></h1><p><span>'+esc(i.meaning)+'</span> · <span>'+esc(i.level)+'</span></p><img src="'+esc(i.media)+'" alt=""><p class="src">Source: <span>'+esc(i.source.text)+'</span>. <span>'+esc(i.source.ref)+'</span></p><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3>'+li(i.cautions)+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3>'+li(i.contra):'')+'<p class="src">Educational only, not medical advice. Amrita Darshanam.</p>';
   const im=pc.querySelector('img'),go=()=>setTimeout(()=>window.print(),50);
   if(im.complete)go();else{im.onload=go;im.onerror=go}}
  function open(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const V=(i.views&&i.views.length)?i.views:[{src:i.media,label:'Main view'}];
   const cap=v=>v.src.endsWith('.svg')?'<span>Original stylised diagram. An approximation; the glow marks where attention goes.</span>':'<span>AI-generated image (Figma). Generated images can get form or fingers wrong.</span>'+(i.approx?' <span>This one is approximate.</span>':'')+(i.posture_only?' <span>It shows the outer posture only; the lock itself is internal.</span>':'')+' <span>Follow the written steps and a teacher.</span>';
-  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
+  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(TH(v.src))+'" alt="" loading="lazy" decoding="async"><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p><span>'+esc(i.meaning)+'</span> · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: <span>'+esc(i.source.text)+'</span>. <span>'+esc(i.source.ref)+'</span></div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
   const gm=$('#gm');
-  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').innerHTML='<b>'+esc(v.label)+'.</b> '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
+  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').innerHTML='<b><span>'+esc(v.label)+'</span>.</b> '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
   dlg.querySelectorAll('.gt').forEach(b=>b.onclick=()=>show(+b.dataset.k));
   gm.onclick=()=>show((+gm.dataset.k+1)%V.length);
   gm.style.cursor=V.length>1?'pointer':'default';
@@ -89,7 +111,7 @@ function library(D){
   dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.dcont').scrollTop=0;
  }
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
- $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();
+ $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();document.addEventListener('iks-lang',draw);
  const hp=/p=([a-z0-9-]+)/.exec(location.hash);if(hp){const f=D.asanas.concat(D.mudras).find(x=>x.id===hp[1]);if(f){if(D.mudras.includes(f)){kind='mudras';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));draw()}setTimeout(()=>open(f),150)}}
 }
 function surya(D){
@@ -104,7 +126,7 @@ function surya(D){
  function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);days.push([d.toLocaleDateString(document.documentElement.lang||undefined,{weekday:'short'}),log[key]||0])}
   const tot=Object.values(log).reduce((a,b)=>a+b,0),mx=Math.max(1,...days.map(x=>x[1]));
   $('#sprog').innerHTML='<div class="card stats"><div class="stat"><b>'+(log[td()]||0)+'</b>rounds today</div><div class="stat"><b>'+tot+'</b>rounds in total</div><div class="bars" aria-label="Rounds in the last 7 days">'+days.map(x=>'<div class="bar1" title="'+x[1]+' rounds"><i style="height:'+(8+x[1]/mx*52)+'px"></i><small>'+x[0]+'</small></div>').join('')+'</div></div><p class="src">A round is logged when the timer finishes step 12. It also ticks the Planner task for today. Saved only in this browser.</p>'}
- function chips(){$('#steps12').innerHTML=S.steps.map((x,k)=>'<button class="step12'+(k===i?' cur':k<i?' past':'')+'" data-k="'+k+'"><img src="'+esc(x.img)+'" data-fb="'+esc(x.fallback)+'" alt=""><span class="n">'+x.n+'</span><b>'+esc(x.pose)+'</b><span class="dev">'+esc(x.dev)+'</span><em>'+esc(x.sun)+'</em><small>'+esc(x.breath)+'</small></button>').join('');
+ function chips(){$('#steps12').innerHTML=S.steps.map((x,k)=>'<button class="step12'+(k===i?' cur':k<i?' past':'')+'" data-k="'+k+'"><img src="'+esc(TH(x.img))+'" loading="lazy" decoding="async" data-fb="'+esc(x.fallback)+'" alt=""><span class="n">'+x.n+'</span><b>'+esc(x.pose)+'</b><span class="dev">'+esc(x.dev)+'</span><em>'+esc(x.sun)+'</em><small>'+esc(x.breath)+'</small></button>').join('');
   document.querySelectorAll('.step12').forEach(b=>b.onclick=()=>{stop();done=false;fin=false;i=+b.dataset.k;left=secs;show();window.scrollTo({top:0,behavior:'smooth'})})}
  function tick(){left--;if(left<=0){left=0;stop();done=true}show()}
  $('#go').onclick=()=>{if(t){stop();show();return}if(fin){fin=false;i=0;left=secs}if(done){done=false;left=secs}if(left<=0)left=secs;show();t=setInterval(tick,1000);show()};
@@ -166,4 +188,4 @@ function planner(){
  draw();
 }
 })();
-;(function(){var h=document.head;['polish','home','lightbox','guided','routines','pwa','i18n'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
+;(function(){var h=document.head;['polish','home','lightbox','guided','routines','pwa','i18n','a11y'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
