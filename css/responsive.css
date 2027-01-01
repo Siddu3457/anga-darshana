@@ -86,7 +86,10 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
  .ymonth{padding:8px 4px}.ydays{gap:2px}
 }
 
-/* ---- Top bar on laptops and desktops: brand left, language and theme right, links on a second row ---- */
+/* ---- Top bar on laptops and desktops ----
+   One row (brand, all links, language, theme) from a per-language width: 980px for English, Hindi, Marathi,
+   Bengali and Gujarati, up to 1180px for Tamil. Narrower: brand and buttons on row 1, links on row 2.
+   Spacing steps down with the width so the longest scripts still fit. Row height stays reserved (44px). */
 @media(min-width:820.02px){header.site .brand,header.site .lang{min-height:44px}header.site .brand{display:flex;align-items:center}}
 @media(min-width:820.02px) and (max-width:1799.98px){
  header.site .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:8px 24px 6px;max-width:1240px}
@@ -95,8 +98,56 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
  header.site nav{grid-column:1/-1;grid-row:2;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:4px!important}
  header.site nav a{min-height:40px;display:inline-flex!important;align-items:center}
 }
-@media(min-width:1800px){
- header.site .bar{max-width:1560px;flex-wrap:nowrap}
- header.site nav{flex-wrap:nowrap!important}
+header.site{--hg:8px;--lp:5px;--lf:.82rem}
+@media(min-width:1280px){header.site{--hg:10px;--lp:6px;--lf:.84rem}}
+@media(min-width:1440px){header.site{--hg:18px;--lp:10px;--lf:.9rem}}
+@media(min-width:1600px){header.site{--hg:22px;--lp:12px;--lf:.95rem}}
+@media(min-width:980px){
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(en),:lang(hi),:lang(mr),:lang(bn),:lang(gu)) header.site .lang .cs-btn{white-space:nowrap}
+}
+@media(min-width:1020px){
+ html:is(:lang(es)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(es)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(es)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(es)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(es)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(es)) header.site .lang .cs-btn{white-space:nowrap}
+}
+@media(min-width:1060px){
+ html:is(:lang(te),:lang(fr)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(te),:lang(fr)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(te),:lang(fr)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(te),:lang(fr)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(te),:lang(fr)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(te),:lang(fr)) header.site .lang .cs-btn{white-space:nowrap}
+}
+@media(min-width:1140px){
+ html:is(:lang(kn)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(kn)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(kn)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(kn)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(kn)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(kn)) header.site .lang .cs-btn{white-space:nowrap}
+}
+@media(min-width:1160px){
+ html:is(:lang(ml)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(ml)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(ml)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(ml)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(ml)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(ml)) header.site .lang .cs-btn{white-space:nowrap}
+}
+@media(min-width:1180px){
+ html:is(:lang(ta)) header.site .bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:var(--hg)!important;padding:8px 20px 6px;max-width:1760px;margin:0 auto;justify-content:flex-start}
+ html:is(:lang(ta)) header.site .brand{flex:none;grid-column:auto;grid-row:auto;white-space:nowrap}
+ html:is(:lang(ta)) header.site nav{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:2px!important;grid-column:auto;grid-row:auto}
+ html:is(:lang(ta)) header.site nav a{padding:0 var(--lp)!important;font-size:var(--lf)!important;min-height:40px;display:inline-flex!important;align-items:center;white-space:nowrap;flex:none}
+ html:is(:lang(ta)) header.site .lang{flex:none;grid-column:auto;grid-row:auto;margin:0!important;gap:8px}
+ html:is(:lang(ta)) header.site .lang .cs-btn{white-space:nowrap}
 }
 @media(max-width:1024px),(pointer:coarse){.task .btn{min-width:44px;padding-left:10px;padding-right:10px}}
