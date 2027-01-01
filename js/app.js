@@ -1,6 +1,7 @@
 (function(){
 const $=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
 function mandala(){let s='<svg class="mand" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#e9b949" stroke-width=".5">';
 for(let r of [95,80,62,44,26,10])s+='<circle r="'+r+'" stroke-opacity="'+(r>60?.5:.8)+'"/>';
@@ -85,10 +86,10 @@ function surya(D){
  function show(){const s=S.steps[i];$('#pose').textContent=s.n+'. '+s.pose;$('#pfig').dataset.fb=s.fallback;$('#pfig').src=s.img;$('#pfig').alt='Illustration of '+s.pose;$('#dev').textContent=s.dev;$('#mantra').textContent=s.mantra;$('#cue').textContent=fin?'Round complete and logged. Rest and breathe.':done?(i===S.steps.length-1?'Final step complete. Press Finish round.':'Step complete. Press Next when you are ready.'):s.cue;$('#cue').classList.toggle('ok',done||fin);const nx=$('#next'),last=i===S.steps.length-1;nx.textContent=last?'Finish round':'Next';nx.disabled=last&&!done;nx.classList.toggle('pulse',done&&!fin);$('#go').textContent=t?'Pause':(done?'Repeat step':'Start');$('#br').textContent=s.breath;$('#clock').textContent=left;$('#ring').style.strokeDashoffset=326.7*(1-left/secs);
   $('#dots').innerHTML=S.steps.map((x,k)=>'<span class="'+(k===i?'on':k<i?'done':'')+'">'+x.n+'</span>').join('');if(window.chips)chips()}
  function stop(){clearInterval(t);t=null}
- const SK='iks-surya-v1',td=()=>new Date().toISOString().slice(0,10);
+ const SK='iks-surya-v1',td=()=>dkey();
  let log;try{log=JSON.parse(localStorage.getItem(SK))||{}}catch(e){log={}}
  function logRound(){log[td()]=(log[td()]||0)+1;try{localStorage.setItem(SK,JSON.stringify(log));const P=JSON.parse(localStorage.getItem('iks-planner-v1')||'{}');P.log=P.log||{};const d=P.log[td()]=P.log[td()]||{};d['Surya Namaskara (one round)']=true;localStorage.setItem('iks-planner-v1',JSON.stringify(P))}catch(e){}prog()}
- function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=d.toISOString().slice(0,10);days.push([d.toLocaleDateString(undefined,{weekday:'short'}),log[key]||0])}
+ function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);days.push([d.toLocaleDateString(undefined,{weekday:'short'}),log[key]||0])}
   const tot=Object.values(log).reduce((a,b)=>a+b,0),mx=Math.max(1,...days.map(x=>x[1]));
   $('#sprog').innerHTML='<div class="card stats"><div class="stat"><b>'+(log[td()]||0)+'</b>rounds today</div><div class="stat"><b>'+tot+'</b>rounds in total</div><div class="bars" aria-label="Rounds in the last 7 days">'+days.map(x=>'<div class="bar1" title="'+x[1]+' rounds"><i style="height:'+(8+x[1]/mx*52)+'px"></i><small>'+x[0]+'</small></div>').join('')+'</div></div><p class="src">A round is logged when the timer finishes step 12. It also ticks the Planner task for today. Saved only in this browser.</p>'}
  function chips(){$('#steps12').innerHTML=S.steps.map((x,k)=>'<button class="step12'+(k===i?' cur':k<i?' past':'')+'" data-k="'+k+'"><img src="'+esc(x.img)+'" data-fb="'+esc(x.fallback)+'" alt=""><span class="n">'+x.n+'</span><b>'+esc(x.pose)+'</b><span class="dev">'+esc(x.dev)+'</span><em>'+esc(x.sun)+'</em><small>'+esc(x.breath)+'</small></button>').join('');
@@ -108,12 +109,12 @@ function roadmap(D){
   $('#app').classList.add('timeline');
 }
 function planner(){
- const K='iks-planner-v1',today=()=>new Date().toISOString().slice(0,10);
+ const K='iks-planner-v1',today=()=>dkey();
  let st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}
  st.log=st.log||{};st.tasks=st.tasks||['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const day=d=>st.log[d]||(st.log[d]={});
- function streak(){let n=0,d=new Date();const f=x=>x.toISOString().slice(0,10),done=x=>Object.values(st.log[f(x)]||{}).some(Boolean);if(!done(d))d.setDate(d.getDate()-1);while(done(d)){n++;d.setDate(d.getDate()-1)}return n}
+ function streak(){let n=0,d=new Date();const f=dkey,done=x=>Object.values(st.log[f(x)]||{}).some(Boolean);if(!done(d))d.setDate(d.getDate()-1);while(done(d)){n++;d.setDate(d.getDate()-1)}return n}
  function best(){const ds=Object.keys(st.log).filter(k=>Object.values(st.log[k]).some(Boolean)).sort();let b=0,c=0,p=null;ds.forEach(k=>{const dt=new Date(k);c=p&&(dt-p)/864e5===1?c+1:1;b=Math.max(b,c);p=dt});return b}
  let yr=new Date().getFullYear(),sel=null;
  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
