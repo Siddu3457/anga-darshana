@@ -1,10 +1,4 @@
 /* Responsive layer: loaded after every other stylesheet. */
-/* Steady page changes: the browser cross-fades the page body and keeps the top bar fixed in place. */
-@view-transition{navigation:auto}
-header.site{view-transition-name:site-header}
-::view-transition-old(site-header),::view-transition-new(site-header){animation:none;mix-blend-mode:normal}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 img,svg,video,canvas{max-width:100%}
 img{height:auto}
 img.thumb,.gmain img{max-width:none}
