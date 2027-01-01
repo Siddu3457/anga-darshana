@@ -1,10 +1,7 @@
 /* polish: motion, depth and finish. transform and opacity only. */
 :root{--ease:cubic-bezier(.22,.8,.26,1)}
 html{scroll-behavior:smooth}
-main{animation:pgin .55s var(--ease) both}
-body.leaving main{animation:pgout .18s ease forwards}
-@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes pgout{to{opacity:0;transform:translateY(-8px)}}
+/* page changes use the browser's cross-document view transition (see responsive.css); a per-page fade on main made the whole page flash on every click */
 /* scroll progress */
 .sprogress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--saffron),var(--maroon));z-index:60;pointer-events:none}
 /* staggered cards */
