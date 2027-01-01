@@ -109,8 +109,8 @@ if(!ss){hint.textContent='This browser does not support speech, so audio is unav
 else{pick();ss.onvoiceschanged=pick}
 function stop(){if(ss)ss.cancel();document.querySelectorAll('.play').forEach(function(b){b.textContent='Play';b.setAttribute('aria-pressed','false')});cur=null}
 function say(id,btn,loop){
- var c=C.filter(function(x){return x.id===id})[0],t=(c.say||c.dev).replace(/\n/g,' ');
- var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'hi-IN';if(voice)u.voice=voice;u.rate=.6;
+ var c=C.filter(function(x){return x.id===id})[0],t=(voice?(c.say||c.dev):c.tr).replace(/\n/g,' ');
+ var u=new SpeechSynthesisUtterance(t);if(voice){u.lang=voice.lang;u.voice=voice}else u.lang='en-US';u.rate=.6;
  u.onend=function(){if(cur===id&&loop())say(id,btn,loop);else if(cur===id)stop()};
  u.onerror=function(){if(cur===id)stop()};ss.speak(u)}
 app.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.play');if(!b||!ss)return;
