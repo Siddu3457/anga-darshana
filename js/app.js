@@ -66,7 +66,7 @@ function library(D){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const V=(i.views&&i.views.length)?i.views:[{src:i.media,label:'Main view'}];
   const cap=v=>v.src.endsWith('.svg')?'Original stylised diagram. An approximation; the glow marks where attention goes.':'AI-generated image (Figma). Generated images can get form or fingers wrong'+(i.approx?'; this one is approximate':'')+(i.posture_only?'. It shows the outer posture only; the lock itself is internal':'')+'. Follow the written steps and a teacher.';
-  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div></div></div></div></div>';
+  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div></div></div></div></div>';
   const gm=$('#gm');
   const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').textContent=v.label+'. '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
   dlg.querySelectorAll('.gt').forEach(b=>b.onclick=()=>show(+b.dataset.k));
@@ -74,7 +74,7 @@ function library(D){
   gm.style.cursor=V.length>1?'pointer':'default';
   gm.onerror=()=>{if(i.drawing&&!gm.dataset.done){gm.dataset.done=1;gm.src=i.drawing}};
   show(0);
-  $('#cl').onclick=()=>dlg.close();
+  $('#cl').onclick=()=>dlg.close();$('#gp').onclick=()=>{dlg.close();setTimeout(()=>window.IKSGuide&&window.IKSGuide.open([i]),220)};
   dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.dcont').scrollTop=0;
  }
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -151,4 +151,4 @@ function planner(){
  draw();
 }
 })();
-;(function(){var h=document.head;['polish','home','lightbox'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
+;(function(){var h=document.head;['polish','home','lightbox','guided'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
