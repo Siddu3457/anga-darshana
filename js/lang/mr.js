@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['mr']={
 "Chant softly and warmly, with a kind thought for others.": "इतरांविषयी दयाभावाने हळुवार आणि प्रेमाने जपा.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "प्रत्येक ओळ सूर्याच्या एका पारंपरिक नावाला नमस्कार करते, उदाहरणार्थ मित्र, तेजस्वी, पोषक, हिरण्यगर्भ आणि प्रकाशकर्ता.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "सूर्यनमस्काराच्या बारा पायऱ्यांसोबत, सूर्योदयी उत्तम.",
-"Chant one name per step, silently or aloud, matched to the breath.": "प्रत्येक पायरीला एक नाव, मनात किंवा मोठ्याने, श्वासाशी जुळवून जपा."
+"Chant one name per step, silently or aloud, matched to the breath.": "प्रत्येक पायरीला एक नाव, मनात किंवा मोठ्याने, श्वासाशी जुळवून जपा.",
+"Listen to meaning": "अर्थ ऐका",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "या उपकरणावर या भाषेचा आवाज सापडला नाही, त्यामुळे अर्थ मोठ्याने वाचता येत नाही."
 };

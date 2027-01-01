@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['gu']={
 "Chant softly and warmly, with a kind thought for others.": "બીજા પ્રત્યે દયાભાવથી હળવે અને પ્રેમથી જપ કરો.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "દરેક પંક્તિ સૂર્યના એક પરંપરાગત નામને નમન કરે છે, જેમ કે મિત્ર, તેજસ્વી, પોષક, હિરણ્યગર્ભ અને પ્રકાશકર્તા.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "સૂર્ય નમસ્કારના બાર પગલાં સાથે, સૂર્યોદયે શ્રેષ્ઠ.",
-"Chant one name per step, silently or aloud, matched to the breath.": "દરેક પગલે એક નામ, મનમાં કે મોટેથી, શ્વાસ સાથે મેળવીને જપો."
+"Chant one name per step, silently or aloud, matched to the breath.": "દરેક પગલે એક નામ, મનમાં કે મોટેથી, શ્વાસ સાથે મેળવીને જપો.",
+"Listen to meaning": "અર્થ સાંભળો",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "આ ઉપકરણ પર આ ભાષાનો અવાજ મળ્યો નથી, તેથી અર્થ મોટેથી વાંચી શકાતો નથી."
 };

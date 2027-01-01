@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['kn']={
 "Chant softly and warmly, with a kind thought for others.": "ಇತರರ ಬಗ್ಗೆ ದಯೆಯ ಭಾವದೊಂದಿಗೆ ಮೃದುವಾಗಿ, ಆತ್ಮೀಯವಾಗಿ ಪಠಿಸಿ.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "ಪ್ರತಿ ಸಾಲು ಸೂರ್ಯನ ಒಂದು ಸಾಂಪ್ರದಾಯಿಕ ನಾಮಕ್ಕೆ ನಮಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ ಮಿತ್ರ, ಪ್ರಕಾಶಮಾನ, ಪೋಷಕ, ಹಿರಣ್ಯಗರ್ಭ ಮತ್ತು ಬೆಳಕು ನೀಡುವವ.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "ಸೂರ್ಯ ನಮಸ್ಕಾರದ ಹನ್ನೆರಡು ಹಂತಗಳೊಂದಿಗೆ, ಸೂರ್ಯೋದಯದಲ್ಲಿ ಉತ್ತಮ.",
-"Chant one name per step, silently or aloud, matched to the breath.": "ಪ್ರತಿ ಹಂತಕ್ಕೆ ಒಂದು ಹೆಸರನ್ನು ಮನಸ್ಸಿನಲ್ಲಿ ಅಥವಾ ಗಟ್ಟಿಯಾಗಿ, ಉಸಿರಿಗೆ ಹೊಂದಿಸಿ ಪಠಿಸಿ."
+"Chant one name per step, silently or aloud, matched to the breath.": "ಪ್ರತಿ ಹಂತಕ್ಕೆ ಒಂದು ಹೆಸರನ್ನು ಮನಸ್ಸಿನಲ್ಲಿ ಅಥವಾ ಗಟ್ಟಿಯಾಗಿ, ಉಸಿರಿಗೆ ಹೊಂದಿಸಿ ಪಠಿಸಿ.",
+"Listen to meaning": "ಅರ್ಥ ಆಲಿಸಿ",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಸಿಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅರ್ಥವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ."
 };

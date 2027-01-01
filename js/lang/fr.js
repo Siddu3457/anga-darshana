@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['fr']={
 "Chant softly and warmly, with a kind thought for others.": "Chantez doucement et chaleureusement, avec une pensée bienveillante pour les autres.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "Chaque ligne salue un nom traditionnel du soleil, comme l'ami, le resplendissant, le nourricier, celui au sein d'or et le créateur de lumière.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "Avec chacune des douze étapes de la salutation au soleil, idéalement au lever du soleil.",
-"Chant one name per step, silently or aloud, matched to the breath.": "Chantez un nom par étape, en silence ou à voix haute, en accord avec le souffle."
+"Chant one name per step, silently or aloud, matched to the breath.": "Chantez un nom par étape, en silence ou à voix haute, en accord avec le souffle.",
+"Listen to meaning": "Écouter le sens",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "Aucune voix pour cette langue n'a été trouvée sur cet appareil : le sens ne peut pas être lu à voix haute."
 };

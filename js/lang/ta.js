@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['ta']={
 "Chant softly and warmly, with a kind thought for others.": "பிறருக்கான அன்பான எண்ணத்துடன் மென்மையாகவும் அன்பாகவும் ஜபிக்கவும்.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "ஒவ்வொரு வரியும் சூரியனின் ஒரு பாரம்பரியப் பெயருக்கு வணக்கம் செலுத்துகிறது, உதாரணமாக மித்ரன், ஒளிர்பவன், ஊட்டமளிப்பவன், ஹிரண்யகர்பன், ஒளி தருபவன்.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "சூரிய நமஸ்காரத்தின் பன்னிரண்டு படிகளுடன், சூரிய உதயத்தில் சிறந்தது.",
-"Chant one name per step, silently or aloud, matched to the breath.": "ஒவ்வொரு படிக்கும் ஒரு பெயர், மனதிற்குள் அல்லது சத்தமாக, மூச்சுடன் இணைத்து ஜபிக்கவும்."
+"Chant one name per step, silently or aloud, matched to the breath.": "ஒவ்வொரு படிக்கும் ஒரு பெயர், மனதிற்குள் அல்லது சத்தமாக, மூச்சுடன் இணைத்து ஜபிக்கவும்.",
+"Listen to meaning": "பொருளைக் கேளுங்கள்",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "இந்த சாதனத்தில் இந்த மொழிக்கான குரல் கிடைக்கவில்லை, எனவே பொருளை உரக்கப் படிக்க முடியாது."
 };

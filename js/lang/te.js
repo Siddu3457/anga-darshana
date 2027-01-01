@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['te']={
 "Chant softly and warmly, with a kind thought for others.": "ఇతరుల పట్ల దయాభావంతో మృదువుగా, ఆప్యాయంగా జపించండి.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "ప్రతి పాదం సూర్యుని ఒక సంప్రదాయ నామానికి నమస్కరిస్తుంది, ఉదాహరణకు మిత్రుడు, ప్రకాశించేవాడు, పోషకుడు, హిరణ్యగర్భుడు, కాంతి కర్త.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "సూర్య నమస్కారం పన్నెండు దశలతో, సూర్యోదయం వేళ ఉత్తమం.",
-"Chant one name per step, silently or aloud, matched to the breath.": "ప్రతి దశకు ఒక నామం, మనసులో లేదా బిగ్గరగా, శ్వాసకు అనుగుణంగా జపించండి."
+"Chant one name per step, silently or aloud, matched to the breath.": "ప్రతి దశకు ఒక నామం, మనసులో లేదా బిగ్గరగా, శ్వాసకు అనుగుణంగా జపించండి.",
+"Listen to meaning": "అర్థం వినండి",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "ఈ పరికరంలో ఈ భాష గొంతు దొరకలేదు, కాబట్టి అర్థాన్ని చదివి వినిపించలేము."
 };

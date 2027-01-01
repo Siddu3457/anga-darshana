@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['ml']={
 "Chant softly and warmly, with a kind thought for others.": "മറ്റുള്ളവരോടുള്ള ദയാഭാവത്തോടെ മൃദുവായും ഊഷ്മളമായും ജപിക്കുക.",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "ഓരോ വരിയും സൂര്യന്റെ ഒരു പരമ്പരാഗത നാമത്തെ വന്ദിക്കുന്നു, ഉദാഹരണത്തിന് മിത്രൻ, പ്രകാശിക്കുന്നവൻ, പോഷകൻ, ഹിരണ്യഗർഭൻ, പ്രകാശകർത്താവ്.",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "സൂര്യനമസ്കാരത്തിന്റെ പന്ത്രണ്ട് ഘട്ടങ്ങളോടൊപ്പം, സൂര്യോദയത്തിൽ ഉത്തമം.",
-"Chant one name per step, silently or aloud, matched to the breath.": "ഓരോ ഘട്ടത്തിനും ഒരു നാമം, മനസ്സിൽ അല്ലെങ്കിൽ ഉറക്കെ, ശ്വാസത്തോട് ചേർത്ത് ജപിക്കുക."
+"Chant one name per step, silently or aloud, matched to the breath.": "ഓരോ ഘട്ടത്തിനും ഒരു നാമം, മനസ്സിൽ അല്ലെങ്കിൽ ഉറക്കെ, ശ്വാസത്തോട് ചേർത്ത് ജപിക്കുക.",
+"Listen to meaning": "അർത്ഥം കേൾക്കുക",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "ഈ ഉപകരണത്തിൽ ഈ ഭാഷയുടെ ശബ്ദം കണ്ടെത്തിയില്ല, അതിനാൽ അർത്ഥം ഉറക്കെ വായിക്കാൻ കഴിയില്ല."
 };

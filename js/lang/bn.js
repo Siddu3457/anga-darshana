@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['bn']={
 "Chant softly and warmly, with a kind thought for others.": "অন্যদের প্রতি সদিচ্ছা নিয়ে মৃদু ও উষ্ণভাবে জপ করুন।",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "প্রতিটি পঙ্‌ক্তি সূর্যের একটি ঐতিহ্যবাহী নামকে প্রণাম করে, যেমন মিত্র, দীপ্তিমান, পুষ্টিদাতা, হিরণ্যগর্ভ ও আলোর স্রষ্টা।",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "সূর্য নমস্কারের বারোটি ধাপের সঙ্গে, সূর্যোদয়ে সবচেয়ে ভালো।",
-"Chant one name per step, silently or aloud, matched to the breath.": "প্রতিটি ধাপে একটি নাম, মনে মনে বা জোরে, শ্বাসের সঙ্গে মিলিয়ে জপ করুন।"
+"Chant one name per step, silently or aloud, matched to the breath.": "প্রতিটি ধাপে একটি নাম, মনে মনে বা জোরে, শ্বাসের সঙ্গে মিলিয়ে জপ করুন।",
+"Listen to meaning": "অর্থ শুনুন",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "এই ডিভাইসে এই ভাষার কণ্ঠ পাওয়া যায়নি, তাই অর্থ জোরে পড়া যাচ্ছে না।"
 };

@@ -73,8 +73,8 @@ C.forEach(function(c){
  h+='<article class="card ch-card" id="'+c.id+'"><h3>'+esc(c.name)+'</h3>'
  +'<p class="ch-dev" lang="sa" data-notr>'+lines(c.dev,'l')+'</p>'
  +'<p class="ch-tr" data-notr>'+lines(c.tr,'l')+'</p>'
- +'<div class="ch-aud"><button type="button" class="btn alt play" data-id="'+c.id+'" aria-pressed="false">Play</button><label class="ch-loop"><input type="checkbox" class="loop"> <span>Repeat</span></label></div>'
- +'<dl><dt>Meaning</dt><dd>'+esc(c.meaning)+'</dd><dt>When to chant</dt><dd>'+esc(c.when)+'</dd><dt>How to chant</dt><dd>'+esc(c.how)+'</dd><dt>Source</dt><dd data-notr>'+esc(c.src)+'</dd></dl></article>';
+ +'<div class="ch-aud"><button type="button" class="btn alt play" data-id="'+c.id+'" aria-pressed="false">Play</button><button type="button" class="btn alt pm" data-id="'+c.id+'" aria-pressed="false">Listen to meaning</button><label class="ch-loop"><input type="checkbox" class="loop"> <span>Repeat</span></label></div>'
+ +'<dl><dt>Meaning</dt><dd class="mean">'+esc(c.meaning)+'</dd><dt>When to chant</dt><dd>'+esc(c.when)+'</dd><dt>How to chant</dt><dd>'+esc(c.how)+'</dd><dt>Source</dt><dd data-notr>'+esc(c.src)+'</dd></dl></article>';
 });
 h+='</div><p class="ch-small">Audio is synthetic speech from your device. It is a computer voice, not a real chant, and it may mispronounce the text. Learn correct chanting from a teacher.</p>';
 app.innerHTML=h;
@@ -107,13 +107,15 @@ function pick(){if(!ss)return;var v=ss.getVoices();voice=null;['sa','hi'].some(f
  hint.textContent=!ss?'':voice?'Audio uses a synthetic voice on your device.':'No Hindi or Sanskrit voice was found on this device, so audio may sound wrong or be unavailable. The text is still correct to read.'}
 if(!ss){hint.textContent='This browser does not support speech, so audio is unavailable.';document.querySelectorAll('.play').forEach(function(b){b.disabled=true})}
 else{pick();ss.onvoiceschanged=pick}
-function stop(){if(ss)ss.cancel();document.querySelectorAll('.play').forEach(function(b){b.textContent='Play';b.setAttribute('aria-pressed','false')});cur=null}
+function stop(){if(ss)ss.cancel();document.querySelectorAll('.play').forEach(function(b){b.textContent='Play';b.setAttribute('aria-pressed','false')});document.querySelectorAll('.pm').forEach(function(b){b.textContent='Listen to meaning';b.setAttribute('aria-pressed','false')});cur=null}
 function say(id,btn,loop){
  var c=C.filter(function(x){return x.id===id})[0],t=(voice?(c.say||c.dev):c.tr).replace(/\n/g,' ');
  var u=new SpeechSynthesisUtterance(t);if(voice){u.lang=voice.lang;u.voice=voice}else u.lang='en-US';u.rate=.6;
  u.onend=function(){if(cur===id&&loop())say(id,btn,loop);else if(cur===id)stop()};
  u.onerror=function(){if(cur===id)stop()};ss.speak(u)}
-app.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.play');if(!b||!ss)return;
+function langVoice(code){var v=ss.getVoices(),r=null;v.some(function(x){if(x.lang.toLowerCase().replace('_','-').indexOf(code)===0){r=x;return true}});return r}
+app.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.pm');if(m&&ss){var id='m:'+m.dataset.id;if(cur===id){stop();return}stop();var code=(document.documentElement.lang||'en').toLowerCase(),lv=langVoice(code);if(!lv){var w=document.getElementById('achint');w.textContent='No voice for this language was found on this device, so the meaning cannot be read aloud.';return}cur=id;m.textContent='Stop';m.setAttribute('aria-pressed','true');var u=new SpeechSynthesisUtterance(m.closest('.ch-card').querySelector('.mean').textContent);u.voice=lv;u.lang=lv.lang;u.rate=.9;u.onend=u.onerror=function(){if(cur===id)stop()};ss.speak(u);return}
+var b=e.target.closest&&e.target.closest('.play');if(!b||!ss)return;
  var id=b.dataset.id;if(cur===id){stop();return}stop();cur=id;b.textContent='Stop';b.setAttribute('aria-pressed','true');
  var lp=b.parentNode.querySelector('.loop');say(id,b,function(){return lp.checked})});
 addEventListener('pagehide',stop);

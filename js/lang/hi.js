@@ -697,5 +697,7 @@ window.IKS_LANG=window.IKS_LANG||{};window.IKS_LANG['hi']={
 "Chant softly and warmly, with a kind thought for others.": "कोमलता और स्नेह से, दूसरों के प्रति शुभ भाव के साथ जपें।",
 "Each line bows to one traditional name of the sun, such as the friend, the shining one, the nourisher, the golden-wombed and the maker of light.": "हर पंक्ति सूर्य के एक पारंपरिक नाम को प्रणाम करती है, जैसे मित्र, तेजस्वी, पोषक, हिरण्यगर्भ और प्रकाश-कर्ता।",
 "With each of the twelve steps of the sun salutation, ideally at sunrise.": "सूर्य नमस्कार के बारह चरणों के साथ, सूर्योदय पर सर्वोत्तम।",
-"Chant one name per step, silently or aloud, matched to the breath.": "हर चरण पर एक नाम, मन में या बोलकर, साँस के साथ मिलाकर जपें।"
+"Chant one name per step, silently or aloud, matched to the breath.": "हर चरण पर एक नाम, मन में या बोलकर, साँस के साथ मिलाकर जपें।",
+"Listen to meaning": "अर्थ सुनें",
+"No voice for this language was found on this device, so the meaning cannot be read aloud.": "इस डिवाइस पर इस भाषा की आवाज़ नहीं मिली, इसलिए अर्थ बोलकर नहीं सुनाया जा सकता।"
 };
