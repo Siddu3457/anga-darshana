@@ -47,7 +47,7 @@ function customSelect(sel,forceUp){
 }
 window.IKS_customSelect=customSelect;
 document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>{x.classList.remove('open');const bb=x.querySelector('.cs-btn');if(bb){bb.setAttribute('aria-expanded','false');bb.removeAttribute('aria-activedescendant')}}));
-const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['routines.html','Routines'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
+const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['routines.html','Routines'],['planner.html','Planner'],['chanting.html','Chanting'],['sources.html','Sources'],['roadmap.html','Roadmap']];
 const here=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin','<a class="skip" href="#main">Skip to content</a><header class="site"><div class="bar"><a class="brand" href="index.html">'+logo+'Amrita <span>Darshanam</span></a><nav aria-label="Main">'+pages.map(p=>'<a href="'+p[0]+'"'+(p[0]===here?' aria-current="page"':'')+'>'+p[1]+'</a>').join('')+'</nav></div></header>');
 document.body.insertAdjacentHTML('beforeend','<footer>Amrita Darshanam: source-linked Indian embodied practices. Educational only, not medical advice. <a href="sources.html">Sources</a></footer>');
