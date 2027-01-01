@@ -1,7 +1,7 @@
 /* Responsive layer: loaded after every other stylesheet. */
 img,svg,video,canvas{max-width:100%}
 img{height:auto}
-img.thumb,.gmain img{max-width:none}
+img.thumb,.gmain img,.fcard img,.step12 img{max-width:none}
 main,.card,.pagehead,dialog,.lesson,.rb>*{min-width:0}
 table{max-width:100%}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
