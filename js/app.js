@@ -114,25 +114,28 @@ function planner(){
  st.log=st.log||{};st.tasks=st.tasks||['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const day=d=>st.log[d]||(st.log[d]={});
+ const cnt=k=>Object.values(st.log[k]||{}).filter(Boolean).length;
+ let gl;try{gl=JSON.parse(localStorage.getItem('iks-guided-v1'))||{}}catch(e){gl={}}
  function streak(){let n=0,d=new Date();const f=dkey,done=x=>Object.values(st.log[f(x)]||{}).some(Boolean);if(!done(d))d.setDate(d.getDate()-1);while(done(d)){n++;d.setDate(d.getDate()-1)}return n}
  function best(){const ds=Object.keys(st.log).filter(k=>Object.values(st.log[k]).some(Boolean)).sort();let b=0,c=0,p=null;ds.forEach(k=>{const dt=new Date(k);c=p&&(dt-p)/864e5===1?c+1:1;b=Math.max(b,c);p=dt});return b}
  let yr=new Date().getFullYear(),sel=null;
  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const pad=x=>String(x).padStart(2,'0'),lk=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
  function yearCal(){
-  const tk=lk();let h='<h2>Year at a glance</h2><div class="ynav"><button type="button" class="btn alt" id="yp" aria-label="Previous year">\u2039</button><b id="yl">'+yr+'</b><button type="button" class="btn alt" id="yn" aria-label="Next year">\u203a</button><button type="button" class="btn" id="yt">Today</button></div><div class="ygrid">';
+  const tk=lk();let yd=0;let h='<h2>Year at a glance</h2><div class="ynav"><button type="button" class="btn alt" id="yp" aria-label="Previous year">\u2039</button><b id="yl">'+yr+'</b><button type="button" class="btn alt" id="yn" aria-label="Next year">\u203a</button><button type="button" class="btn" id="yt">Today</button></div><div class="ygrid">';
   for(let m=0;m<12;m++){
    const off=new Date(yr,m,1).getDay(),nd=new Date(yr,m+1,0).getDate();
-   h+='<section class="ymonth" aria-label="'+MN[m]+' '+yr+'"><h3>'+MN[m]+'</h3><div class="ydays">'+['S','M','T','W','T','F','S'].map(w=>'<span class="yw">'+w+'</span>').join('')+'<span style="grid-column:span '+off+'"'+(off?'':' hidden')+'></span>';
-   for(let k=1;k<=nd;k++){const key=yr+'-'+pad(m+1)+'-'+pad(k),dn=Object.values(st.log[key]||{}).some(Boolean);
-    h+='<button type="button" class="yd'+(dn?' y':'')+(key===tk?' today':'')+(key===sel?' sel':'')+'" data-d="'+key+'" aria-label="'+k+' '+MN[m]+' '+yr+(dn?', practice done':'')+'">'+k+'</button>'}
+   let md=0;for(let k=1;k<=nd;k++)if(cnt(yr+'-'+pad(m+1)+'-'+pad(k)))md++;yd+=md;
+   h+='<section class="ymonth" aria-label="'+MN[m]+' '+yr+'"><h3>'+MN[m]+(md?' <small>'+md+' day'+(md>1?'s':'')+'</small>':'')+'</h3><div class="ydays">'+['S','M','T','W','T','F','S'].map(w=>'<span class="yw">'+w+'</span>').join('')+'<span style="grid-column:span '+off+'"'+(off?'':' hidden')+'></span>';
+   for(let k=1;k<=nd;k++){const key=yr+'-'+pad(m+1)+'-'+pad(k),n=cnt(key),dn=n>0;
+    h+='<button type="button" class="yd'+(dn?' y l'+Math.min(3,n):'')+(key===tk?' today':'')+(key===sel?' sel':'')+'" data-d="'+key+'" aria-label="'+k+' '+MN[m]+' '+yr+(dn?', '+n+(n>1?' practices':' practice')+' done':'')+'">'+k+'</button>'}
    h+='</div></section>'}
-  h+='</div><div class="ydetail" id="yd" aria-live="polite">'+yearDetail()+'</div>';return h}
+  h+='</div><p class="src ysum">'+(yd?yd+' practice day'+(yd>1?'s':'')+' in '+yr+'. Darker squares mean more practices that day.':'No practice days recorded in '+yr+' yet.')+'</p><div class="ydetail" id="yd" aria-live="polite">'+yearDetail()+'</div>';return h}
  function yearDetail(){
   if(!sel)return '<p class="src">Tap a day to see what was practised.</p>';
   const p=sel.split('-'),L=new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const done=Object.keys(st.log[sel]||{}).filter(t=>st.log[sel][t]);
-  return '<h3>'+esc(L)+'</h3>'+(done.length?'<ul>'+done.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="src">No practices recorded this day.</p>')}
+  const g=gl[sel];return '<h3>'+esc(L)+'</h3>'+(g?'<p class="src">Guided practice: '+g.sessions+' pose'+(g.sessions>1?'s':'')+', '+Math.floor(g.seconds/60)+' min '+(g.seconds%60)+' s of holds.</p>':'')+(done.length?'<ul>'+done.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="src">No practices recorded this day.</p>')}
  function yearBind(){
   const go=y=>{yr=y;draw()};
   $('#yp').onclick=()=>go(yr-1);$('#yn').onclick=()=>go(yr+1);$('#yt').onclick=()=>{sel=lk();go(new Date().getFullYear())};
@@ -140,13 +143,13 @@ function planner(){
  function draw(){
   const app=$('#app'),d=day(today());
   const cal=yearCal();
-  app.innerHTML='<div class="card stats"><div class="stat"><b>'+streak()+'</b>day streak</div><div class="stat"><b>'+best()+'</b>best streak</div><div class="stat"><b>'+Object.values(d).filter(Boolean).length+'/'+st.tasks.length+'</b>done today</div></div><h2>Today</h2><div id="tl"></div><form id="f" class="tools"><input id="nt" type="text" placeholder="Add a practice" aria-label="New practice" style="padding:9px 12px;border:1px solid #cdb27c;border-radius:8px"><button class="btn">Add</button></form>'+cal+'<p><button class="btn alt" id="rs">Reset all data</button></p><p class="src">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>';
+  app.innerHTML='<div class="card stats"><div class="stat"><b>'+streak()+'</b>day streak</div><div class="stat"><b>'+best()+'</b>best streak</div><div class="stat"><b>'+st.tasks.filter(t=>d[t]).length+'/'+st.tasks.length+'</b>done today</div>'+(Object.keys(d).filter(k=>d[k]&&!st.tasks.includes(k)).length?'<div class="stat"><b>+'+Object.keys(d).filter(k=>d[k]&&!st.tasks.includes(k)).length+'</b>guided today</div>':'')+'</div><h2>Today</h2><div id="tl"></div><form id="f" class="tools"><input id="nt" type="text" placeholder="Add a practice" aria-label="New practice" style="padding:9px 12px;border:1px solid #cdb27c;border-radius:8px"><button class="btn">Add</button></form>'+cal+'<p><button class="btn alt" id="rs">Reset all data</button></p><p class="src">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>';
   yearBind();
   const tl=$('#tl');st.tasks.forEach((t,k)=>{const r=el('label','task','<input type="checkbox"'+(d[t]?' checked':'')+'> <span style="flex:1">'+esc(t)+'</span><button type="button" class="btn alt" aria-label="Remove '+esc(t)+'">×</button>');
    r.querySelector('input').onchange=e=>{d[t]=e.target.checked;save();draw()};
    r.querySelector('button').onclick=e=>{e.preventDefault();st.tasks.splice(k,1);save();draw()};tl.appendChild(r)});
   $('#f').onsubmit=e=>{e.preventDefault();const v=$('#nt').value.trim();if(v&&!st.tasks.includes(v)){st.tasks.push(v);save();draw()}};
-  $('#rs').onclick=()=>{if(confirm('Delete all planner data?')){st={};localStorage.removeItem(K);st.log={};st.tasks=['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];draw()}};
+  $('#rs').onclick=()=>{if(confirm('Delete all planner data?')){st={};localStorage.removeItem(K);localStorage.removeItem('iks-guided-v1');gl={};st.log={};st.tasks=['Surya Namaskara (one round)','Sit in a steady asana','One mudra, 2 minutes'];draw()}};
  }
  draw();
 }
