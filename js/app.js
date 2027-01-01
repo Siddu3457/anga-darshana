@@ -42,6 +42,7 @@ function library(D){
  const app=$('#app');let kind='asanas';
  app.innerHTML='<div class="tools"><div class="tabs" role="group" aria-label="Type"><button data-k="asanas" aria-pressed="true">Asanas (15)</button><button data-k="mudras" aria-pressed="false">Mudras (15)</button></div><input type="search" id="q" placeholder="Search name, meaning or source" aria-label="Search"><select id="lv" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><p class="count" id="cnt" aria-live="polite"></p><div class="grid" id="g"></div><dialog id="dlg"></dialog>';
  const g=$('#g'),dlg=$('#dlg');
+
  function draw(){
   const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value;
   const words=t=>String(t).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
@@ -114,11 +115,32 @@ function planner(){
  const day=d=>st.log[d]||(st.log[d]={});
  function streak(){let n=0,d=new Date();const f=x=>x.toISOString().slice(0,10),done=x=>Object.values(st.log[f(x)]||{}).some(Boolean);if(!done(d))d.setDate(d.getDate()-1);while(done(d)){n++;d.setDate(d.getDate()-1)}return n}
  function best(){const ds=Object.keys(st.log).filter(k=>Object.values(st.log[k]).some(Boolean)).sort();let b=0,c=0,p=null;ds.forEach(k=>{const dt=new Date(k);c=p&&(dt-p)/864e5===1?c+1:1;b=Math.max(b,c);p=dt});return b}
+ let yr=new Date().getFullYear(),sel=null;
+ const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const pad=x=>String(x).padStart(2,'0'),lk=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
+ function yearCal(){
+  const tk=lk();let h='<h2>Year at a glance</h2><div class="ynav"><button type="button" class="btn alt" id="yp" aria-label="Previous year">\u2039</button><b id="yl">'+yr+'</b><button type="button" class="btn alt" id="yn" aria-label="Next year">\u203a</button><button type="button" class="btn" id="yt">Today</button></div><div class="ygrid">';
+  for(let m=0;m<12;m++){
+   const off=new Date(yr,m,1).getDay(),nd=new Date(yr,m+1,0).getDate();
+   h+='<section class="ymonth" aria-label="'+MN[m]+' '+yr+'"><h3>'+MN[m]+'</h3><div class="ydays">'+['S','M','T','W','T','F','S'].map(w=>'<span class="yw">'+w+'</span>').join('')+'<span style="grid-column:span '+off+'"'+(off?'':' hidden')+'></span>';
+   for(let k=1;k<=nd;k++){const key=yr+'-'+pad(m+1)+'-'+pad(k),dn=Object.values(st.log[key]||{}).some(Boolean);
+    h+='<button type="button" class="yd'+(dn?' y':'')+(key===tk?' today':'')+(key===sel?' sel':'')+'" data-d="'+key+'" aria-label="'+k+' '+MN[m]+' '+yr+(dn?', practice done':'')+'">'+k+'</button>'}
+   h+='</div></section>'}
+  h+='</div><div class="ydetail" id="yd" aria-live="polite">'+yearDetail()+'</div>';return h}
+ function yearDetail(){
+  if(!sel)return '<p class="src">Tap a day to see what was practised.</p>';
+  const p=sel.split('-'),L=new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const done=Object.keys(st.log[sel]||{}).filter(t=>st.log[sel][t]);
+  return '<h3>'+esc(L)+'</h3>'+(done.length?'<ul>'+done.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="src">No practices recorded this day.</p>')}
+ function yearBind(){
+  const go=y=>{yr=y;draw()};
+  $('#yp').onclick=()=>go(yr-1);$('#yn').onclick=()=>go(yr+1);$('#yt').onclick=()=>{sel=lk();go(new Date().getFullYear())};
+  document.querySelectorAll('.yd').forEach(b=>b.onclick=()=>{sel=b.dataset.d;draw();const e=document.querySelector('.yd.sel');if(e)e.focus()})}
  function draw(){
   const app=$('#app'),d=day(today());
-  const n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();let cal='';
-  for(let k=1;k<=days;k++){const key=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(k).padStart(2,'0');cal+='<div class="'+(Object.values(st.log[key]||{}).some(Boolean)?'y':'')+'">'+k+'</div>'}
-  app.innerHTML='<div class="card stats"><div class="stat"><b>'+streak()+'</b>day streak</div><div class="stat"><b>'+best()+'</b>best streak</div><div class="stat"><b>'+Object.values(d).filter(Boolean).length+'/'+st.tasks.length+'</b>done today</div></div><h2>Today</h2><div id="tl"></div><form id="f" class="tools"><input id="nt" type="text" placeholder="Add a practice" aria-label="New practice" style="padding:9px 12px;border:1px solid #cdb27c;border-radius:8px"><button class="btn">Add</button></form><h2>This month</h2><div class="cal">'+cal+'</div><p><button class="btn alt" id="rs">Reset all data</button></p><p class="src">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>';
+  const cal=yearCal();
+  app.innerHTML='<div class="card stats"><div class="stat"><b>'+streak()+'</b>day streak</div><div class="stat"><b>'+best()+'</b>best streak</div><div class="stat"><b>'+Object.values(d).filter(Boolean).length+'/'+st.tasks.length+'</b>done today</div></div><h2>Today</h2><div id="tl"></div><form id="f" class="tools"><input id="nt" type="text" placeholder="Add a practice" aria-label="New practice" style="padding:9px 12px;border:1px solid #cdb27c;border-radius:8px"><button class="btn">Add</button></form>'+cal+'<p><button class="btn alt" id="rs">Reset all data</button></p><p class="src">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>';
+  yearBind();
   const tl=$('#tl');st.tasks.forEach((t,k)=>{const r=el('label','task','<input type="checkbox"'+(d[t]?' checked':'')+'> <span style="flex:1">'+esc(t)+'</span><button type="button" class="btn alt" aria-label="Remove '+esc(t)+'">×</button>');
    r.querySelector('input').onchange=e=>{d[t]=e.target.checked;save();draw()};
    r.querySelector('button').onclick=e=>{e.preventDefault();st.tasks.splice(k,1);save();draw()};tl.appendChild(r)});
