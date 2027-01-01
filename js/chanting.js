@@ -51,6 +51,8 @@ var C=[
  how:'Chant one name per step, silently or aloud, matched to the breath.',
  src:'The twelve sun names are traditional; the posture flow is a modern codification (see the Surya Namaskara page and Sources).',reps:'Once per round'}
 ];
+var REC={om:['om.ogg','Tito Dutta','CC0','Om.ogg'],gayatri:['gayatri.ogg','Wilfredo Rodríguez','CC0','Gayatri_mantra.ogg'],mrityunjaya:['mrityunjaya.ogg','Rameshvar','Free Art License 1.3','Mrityunjaya.ogg']};
+var okOgg=(function(){try{return !!document.createElement('audio').canPlayType('audio/ogg; codecs=vorbis')}catch(e){return false}})();
 var app=document.getElementById('app'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function lines(s,cls){return s.split('\n').map(function(l){return '<span class="'+cls+'">'+esc(l)+'</span>'}).join('')}
@@ -73,10 +75,11 @@ C.forEach(function(c){
  h+='<article class="card ch-card" id="'+c.id+'"><h3>'+esc(c.name)+'</h3>'
  +'<p class="ch-dev" lang="sa" data-notr>'+lines(c.dev,'l')+'</p>'
  +'<p class="ch-tr" data-notr>'+lines(c.tr,'l')+'</p>'
+ +(REC[c.id]?'<p class="ch-cred" data-notr>Recording: '+REC[c.id][1]+', '+REC[c.id][2]+', <a href="https://commons.wikimedia.org/wiki/File:'+REC[c.id][3]+'" rel="noopener">Wikimedia Commons</a></p>':'')
  +'<div class="ch-aud"><button type="button" class="btn alt play" data-id="'+c.id+'" aria-pressed="false">Play</button><button type="button" class="btn alt pm" data-id="'+c.id+'" aria-pressed="false">Listen to meaning</button><label class="ch-loop"><input type="checkbox" class="loop"> <span>Repeat</span></label></div>'
  +'<dl><dt>Meaning</dt><dd class="mean">'+esc(c.meaning)+'</dd><dt>When to chant</dt><dd>'+esc(c.when)+'</dd><dt>How to chant</dt><dd>'+esc(c.how)+'</dd><dt>Source</dt><dd data-notr>'+esc(c.src)+'</dd></dl></article>';
 });
-h+='</div><p class="ch-small">Audio is synthetic speech from your device. It is a computer voice, not a real chant, and it may mispronounce the text. Learn correct chanting from a teacher.</p>';
+h+='</div><p class="ch-small">Om, Gayatri and Maha Mrityunjaya use real recordings from Wikimedia Commons, credited under each. The other chants use synthetic speech from your device: a computer voice, not a real chant, which may mispronounce the text. Learn correct chanting from a teacher.</p>';
 app.innerHTML=h;
 
 /* mala */
@@ -105,19 +108,22 @@ tm.onchange=tm.oninput=function(){if(!iv&&!left)td.textContent=fmt(mins()*60)};
 var ss=window.speechSynthesis,voice=null,cur=null,hint=document.getElementById('achint');
 function pick(){if(!ss)return;var v=ss.getVoices();voice=null;['sa','hi'].some(function(p){return v.some(function(x){if(x.lang.toLowerCase().indexOf(p)===0){voice=x;return true}})});
  hint.textContent=!ss?'':voice?'Audio uses a synthetic voice on your device.':'No Hindi or Sanskrit voice was found on this device, so audio may sound wrong or be unavailable. The text is still correct to read.'}
-if(!ss){hint.textContent='This browser does not support speech, so audio is unavailable.';document.querySelectorAll('.play').forEach(function(b){b.disabled=true})}
-else{pick();ss.onvoiceschanged=pick}
-function stop(){if(ss)ss.cancel();document.querySelectorAll('.play').forEach(function(b){b.textContent='Play';b.setAttribute('aria-pressed','false')});document.querySelectorAll('.pm').forEach(function(b){b.textContent='Listen to meaning';b.setAttribute('aria-pressed','false')});cur=null}
+var hasRec=okOgg;if(!ss&&!hasRec){hint.textContent='This browser does not support speech, so audio is unavailable.';document.querySelectorAll('.play').forEach(function(b){b.disabled=true})}
+else if(ss){pick();ss.onvoiceschanged=pick}
+function stop(){if(au){au.onended=null;au.pause();au=null}if(ss)ss.cancel();document.querySelectorAll('.play').forEach(function(b){b.textContent='Play';b.setAttribute('aria-pressed','false')});document.querySelectorAll('.pm').forEach(function(b){b.textContent='Listen to meaning';b.setAttribute('aria-pressed','false')});cur=null}
+var au=null;
 function say(id,btn,loop){
  var c=C.filter(function(x){return x.id===id})[0],t=(voice?(c.say||c.dev):c.tr).replace(/\n/g,' ');
  var u=new SpeechSynthesisUtterance(t);if(voice){u.lang=voice.lang;u.voice=voice}else u.lang='en-US';u.rate=.6;
  u.onend=function(){if(cur===id&&loop())say(id,btn,loop);else if(cur===id)stop()};
  u.onerror=function(){if(cur===id)stop()};ss.speak(u)}
 function langVoice(code){var v=ss.getVoices(),r=null;v.some(function(x){if(x.lang.toLowerCase().replace('_','-').indexOf(code)===0){r=x;return true}});return r}
-app.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.pm');if(m&&ss){var id='m:'+m.dataset.id;if(cur===id){stop();return}stop();var code=(document.documentElement.lang||'en').toLowerCase(),lv=langVoice(code);if(!lv){var w=document.getElementById('achint');w.textContent='No voice for this language was found on this device, so the meaning cannot be read aloud.';return}cur=id;m.textContent='Stop';m.setAttribute('aria-pressed','true');var u=new SpeechSynthesisUtterance(m.closest('.ch-card').querySelector('.mean').textContent);u.voice=lv;u.lang=lv.lang;u.rate=.9;u.onend=u.onerror=function(){if(cur===id)stop()};ss.speak(u);return}
+app.addEventListener('click',function(e){var pb=e.target.closest&&e.target.closest('.play');if(pb&&okOgg&&REC[pb.dataset.id]){var rid=pb.dataset.id;if(cur===rid){stop();return}stop();cur=rid;pb.textContent='Stop';pb.setAttribute('aria-pressed','true');au=new Audio('media/audio/'+REC[rid][0]);au.loop=pb.parentNode.querySelector('.loop').checked;au.onended=function(){if(cur===rid)stop()};au.onerror=function(){if(cur===rid)stop()};au.play().catch(function(){stop()});return}
+var m=e.target.closest&&e.target.closest('.pm');if(m&&ss){var id='m:'+m.dataset.id;if(cur===id){stop();return}stop();var code=(document.documentElement.lang||'en').toLowerCase(),lv=langVoice(code);if(!lv){var w=document.getElementById('achint');w.textContent='No voice for this language was found on this device, so the meaning cannot be read aloud.';return}cur=id;m.textContent='Stop';m.setAttribute('aria-pressed','true');var u=new SpeechSynthesisUtterance(m.closest('.ch-card').querySelector('.mean').textContent);u.voice=lv;u.lang=lv.lang;u.rate=.9;u.onend=u.onerror=function(){if(cur===id)stop()};ss.speak(u);return}
 var b=e.target.closest&&e.target.closest('.play');if(!b||!ss)return;
  var id=b.dataset.id;if(cur===id){stop();return}stop();cur=id;b.textContent='Stop';b.setAttribute('aria-pressed','true');
  var lp=b.parentNode.querySelector('.loop');say(id,b,function(){return lp.checked})});
 addEventListener('pagehide',stop);
+app.addEventListener('change',function(e){if(au&&e.target.classList.contains('loop'))au.loop=e.target.checked});
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView()},100)}
 })();

@@ -32,3 +32,4 @@ html[data-theme=dark] #tmin{border-color:#4a3830}
 .ch-small{color:var(--muted);font-size:.9rem;margin-top:22px}
 @media (max-width:760px){.ch-tools{grid-template-columns:1fr}.ch-box{padding:16px}}
 @media (prefers-reduced-motion:reduce){.mbtn,.mala circle{transition:none}}
+.ch-cred{font-size:.85rem;color:var(--muted);margin:0 0 10px}.ch-cred a{color:var(--saffron-d)}
