@@ -1,0 +1,66 @@
+/* Responsive layer: loaded after every other stylesheet. */
+img,svg,video,canvas{max-width:100%}
+img{height:auto}
+img.thumb,.gmain img{max-width:none}
+main,.card,.pagehead,dialog,.lesson,.rb>*{min-width:0}
+table{max-width:100%}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,code{overflow-wrap:anywhere}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+
+/* ---- Top bar, phones and small tablets ---- */
+@media(max-width:820px){
+ header.site .bar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:6px 12px 0;justify-content:stretch}
+ header.site .brand{grid-column:1;grid-row:1;font-size:1.2rem;min-height:44px;min-width:0;white-space:nowrap;overflow:hidden}
+ header.site .lang{grid-column:2;grid-row:1;margin:0;position:static;gap:6px}
+ header.site .lang .cs{position:static}
+ header.site nav{grid-column:1/-1;grid-row:2;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:4px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px;-webkit-overflow-scrolling:touch}
+ header.site nav::-webkit-scrollbar{display:none}
+ header.site nav a{flex:none;scroll-snap-align:center;min-height:44px;display:inline-flex!important;align-items:center;padding:0 14px!important;font-size:.95rem!important}
+ header.site .lang .cs-btn,.themebtn{min-height:44px}
+ .themebtn{width:44px;height:44px}
+ header.site .lang .cs-btn{padding:0 14px;min-width:0}
+ header.site .lang .cs-list{position:absolute;left:12px;right:12px;top:calc(100% - 4px);width:auto;min-width:0;margin:0;max-height:min(70vh,440px);display:none}
+ header.site .lang .cs.open .cs-list{display:block}
+ .cs-list li{min-height:44px;display:flex;align-items:center}
+}
+@media(max-width:380px){
+ header.site .brand{font-size:1.02rem;gap:5px}
+ header.site .brand svg{width:24px;height:24px}
+ header.site .lang .cs-btn{padding:0 10px;gap:6px}
+ header.site .lang .cs-btn{font-size:.85rem}
+}
+@media(max-width:340px){header.site .lang .cs-btn{max-width:104px;overflow:hidden}}
+@media(max-height:520px){header.site{position:static}}
+
+/* ---- Layout ---- */
+@media(max-width:700px){
+ main{padding:18px 14px 44px}
+ .pagehead{padding:24px 18px}
+}
+@media(max-width:820px){body[data-page=library] .tools{position:static;margin:0 0 18px;padding:10px 0;background:none;box-shadow:none;backdrop-filter:none}}
+@media(max-width:820px){.rb{grid-template-columns:minmax(0,1fr)!important}.rb-ctl,.rb-out{padding:16px}}
+
+/* ---- Tap targets (touch sizes and narrow screens) ---- */
+@media(max-width:1024px),(pointer:coarse){
+ main button,main select,main input:not([type=checkbox]):not([type=radio]):not([type=range]),main .btn,dialog button,.gp button,.cs-btn{min-height:44px}
+ main input[type=checkbox],main input[type=radio]{width:24px;height:24px}
+ main label:has(input[type=checkbox],input[type=radio]){display:inline-flex;align-items:center;gap:10px;min-height:44px}
+ main .btn{display:inline-flex;align-items:center;justify-content:center}
+ .yd{min-height:44px;aspect-ratio:auto}
+ .ydays{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .ygrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+ .ymonth{padding:10px 8px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+ header.site .brand{min-height:44px}
+ .themebtn{width:44px;height:44px}
+ header.site nav a{min-height:44px;display:inline-flex;align-items:center}
+ main :is(article,section,div)>a:not(.btn):not(.card){display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:520px){
+ .hero .btn,.hero2 .btn{width:100%;max-width:340px}
+}
+@media(max-width:1024px),(pointer:coarse){
+ .x,.gp-x,.lb button{width:44px;height:44px;min-width:44px}
+ .x{margin:-10px -10px 0 0}
+}
