@@ -87,6 +87,7 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
 }
 
 /* ---- Top bar on laptops and desktops: brand left, language and theme right, links on a second row ---- */
+@media(min-width:820.02px){header.site .brand,header.site .lang{min-height:44px}header.site .brand{display:flex;align-items:center}}
 @media(min-width:820.02px) and (max-width:1799.98px){
  header.site .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:8px 24px 6px;max-width:1240px}
  header.site .brand{grid-column:1;grid-row:1}

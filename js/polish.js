@@ -9,9 +9,6 @@ var bar=document.createElement('div');bar.className='sprogress';document.body.ap
 var hero=$('.hero'),tick=false;
 function sc(){tick=false;var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.transform='scaleX('+p+')';if(hero&&!rm){var m=hero.querySelector('.mand');if(m)m.style.translate='0 '+Math.min(60,h.scrollTop*.15)+'px'}}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc)}},{passive:true});sc();
-/* page transition on internal links */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||rm||e.ctrlKey||e.metaKey||e.shiftKey||a.target)return;var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:)/.test(h))return;e.preventDefault();document.body.classList.add('leaving');setTimeout(function(){location.href=a.href},170)});
-addEventListener('pageshow',function(){document.body.classList.remove('leaving')});
 /* ripple */
 document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,.tabs button,.step12');if(!b||rm)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),i=document.createElement('span');i.className='rip';i.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)});
 /* images: lazy and shimmer */
