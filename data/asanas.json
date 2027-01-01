@@ -37,7 +37,24 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "hips",
+   "knees",
+   "ankles",
+   "spine"
+  ],
+  "goals": [
+   "calm",
+   "focus",
+   "posture"
+  ],
+  "hold": 90,
+  "contra": [
+   "Recent or painful knee or ankle injury",
+   "Sciatica when sitting on the floor is uncomfortable (sit on a raised cushion)"
+  ]
  },
  {
   "id": "gomukhasana",
@@ -78,7 +95,24 @@
     "label": "Back view"
    }
   ],
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "hips",
+   "shoulders",
+   "chest",
+   "thighs"
+  ],
+  "goals": [
+   "flexibility",
+   "posture"
+  ],
+  "hold": 40,
+  "contra": [
+   "Knee pain or knee injury",
+   "Shoulder injury or frozen shoulder (skip the arm clasp)",
+   "Recent hip surgery"
+  ]
  },
  {
   "id": "virasana",
@@ -118,7 +152,25 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "knees",
+   "ankles",
+   "thighs",
+   "spine"
+  ],
+  "goals": [
+   "posture",
+   "calm",
+   "flexibility"
+  ],
+  "hold": 60,
+  "contra": [
+   "Knee injury or meniscus problems",
+   "Ankle injury",
+   "Severe arthritis in the knees"
+  ]
  },
  {
   "id": "kurmasana",
@@ -154,7 +206,24 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "hamstrings",
+   "back",
+   "hips"
+  ],
+  "goals": [
+   "flexibility",
+   "focus"
+  ],
+  "hold": 30,
+  "contra": [
+   "Lower-back pain, disc problems or sciatica",
+   "Hamstring injury",
+   "Pregnancy",
+   "Recent abdominal surgery"
+  ]
  },
  {
   "id": "kukkutasana",
@@ -194,7 +263,26 @@
     "label": "Side view"
    }
   ],
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "wrists",
+   "arms",
+   "core",
+   "shoulders"
+  ],
+  "goals": [
+   "strength",
+   "balance",
+   "focus"
+  ],
+  "hold": 15,
+  "contra": [
+   "Wrist, elbow or shoulder injury",
+   "Knee pain (needs a comfortable lotus)",
+   "Pregnancy",
+   "High blood pressure"
+  ]
  },
  {
   "id": "uttana-kurmakasana",
@@ -233,7 +321,25 @@
     "label": "View from the head"
    }
   ],
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "core",
+   "shoulders",
+   "neck",
+   "wrists"
+  ],
+  "goals": [
+   "strength",
+   "balance"
+  ],
+  "hold": 10,
+  "contra": [
+   "Neck, shoulder or wrist injury",
+   "Knee pain",
+   "Pregnancy",
+   "High blood pressure"
+  ]
  },
  {
   "id": "dhanurasana",
@@ -273,7 +379,27 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "back",
+   "chest",
+   "thighs",
+   "core"
+  ],
+  "goals": [
+   "strength",
+   "flexibility",
+   "posture"
+  ],
+  "hold": 20,
+  "contra": [
+   "Pregnancy",
+   "Recent abdominal surgery or hernia",
+   "Serious back problems",
+   "High blood pressure",
+   "Neck injury"
+  ]
  },
  {
   "id": "matsyendrasana",
@@ -309,7 +435,25 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "spine",
+   "hips",
+   "core",
+   "shoulders"
+  ],
+  "goals": [
+   "flexibility",
+   "posture"
+  ],
+  "hold": 30,
+  "contra": [
+   "Pregnancy (avoid deep twists)",
+   "Spinal disc problems",
+   "Recent abdominal surgery",
+   "Knee pain"
+  ]
  },
  {
   "id": "paschimottanasana",
@@ -345,7 +489,24 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "hamstrings",
+   "back",
+   "hips"
+  ],
+  "goals": [
+   "flexibility",
+   "calm"
+  ],
+  "hold": 45,
+  "contra": [
+   "Sciatica or disc injury",
+   "Hamstring injury",
+   "Pregnancy (keep the belly free)",
+   "Asthma flare (avoid folding deeply)"
+  ]
  },
  {
   "id": "mayurasana",
@@ -385,7 +546,25 @@
     "label": "Three-quarter front view"
    }
   ],
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "wrists",
+   "arms",
+   "core"
+  ],
+  "goals": [
+   "strength",
+   "balance"
+  ],
+  "hold": 10,
+  "contra": [
+   "Wrist, elbow or shoulder injury",
+   "High blood pressure",
+   "Pregnancy",
+   "Ulcers, hernia or recent abdominal surgery",
+   "Heart conditions"
+  ]
  },
  {
   "id": "shavasana",
@@ -421,7 +600,20 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "close",
+  "body": [
+   "whole body"
+  ],
+  "goals": [
+   "calm",
+   "relax"
+  ],
+  "hold": 180,
+  "contra": [
+   "Pregnancy in later months (lie on the left side or raise the upper body)",
+   "Back discomfort (support the knees with a bolster)"
+  ]
  },
  {
   "id": "siddhasana",
@@ -461,7 +653,25 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "hips",
+   "knees",
+   "ankles",
+   "spine"
+  ],
+  "goals": [
+   "focus",
+   "calm",
+   "posture"
+  ],
+  "hold": 120,
+  "contra": [
+   "Knee or ankle injury",
+   "Sciatica when sitting on the floor is uncomfortable",
+   "Sit on a cushion if the knees rise above the hips"
+  ]
  },
  {
   "id": "padmasana",
@@ -501,7 +711,25 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "hips",
+   "knees",
+   "ankles",
+   "spine"
+  ],
+  "goals": [
+   "focus",
+   "calm",
+   "posture"
+  ],
+  "hold": 90,
+  "contra": [
+   "Knee, hip or ankle injury",
+   "Tight hips (use half lotus or Svastikasana instead)",
+   "Sciatica"
+  ]
  },
  {
   "id": "simhasana",
@@ -537,7 +765,24 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "face",
+   "jaw",
+   "throat",
+   "chest"
+  ],
+  "goals": [
+   "relax",
+   "calm"
+  ],
+  "hold": 15,
+  "contra": [
+   "Knee injury (sit on a cushion)",
+   "Sore throat (keep the roar gentle)",
+   "Jaw pain or TMJ problems"
+  ]
  },
  {
   "id": "bhadrasana",
@@ -573,6 +818,24 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "hips",
+   "thighs",
+   "groin",
+   "back"
+  ],
+  "goals": [
+   "flexibility",
+   "calm",
+   "posture"
+  ],
+  "hold": 60,
+  "contra": [
+   "Groin or knee injury",
+   "Pregnancy (do not press the knees down)",
+   "Sciatica"
+  ]
  }
 ]

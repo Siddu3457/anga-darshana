@@ -33,7 +33,23 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "main",
+  "body": [
+   "back",
+   "hamstrings",
+   "spine"
+  ],
+  "goals": [
+   "flexibility",
+   "breathwork"
+  ],
+  "hold": 30,
+  "contra": [
+   "High blood pressure or heart conditions when holding the breath",
+   "Lower-back pain or sciatica",
+   "Pregnancy"
+  ]
  },
  {
   "id": "maha-bandha",
@@ -73,7 +89,25 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "main",
+  "body": [
+   "pelvic floor",
+   "abdomen",
+   "throat"
+  ],
+  "goals": [
+   "breathwork",
+   "focus"
+  ],
+  "hold": 15,
+  "contra": [
+   "Pregnancy",
+   "High blood pressure or heart conditions",
+   "Hernia, ulcers or recent abdominal surgery",
+   "Menstruation",
+   "Learn the three locks first, with a teacher"
+  ]
  },
  {
   "id": "uddiyana-bandha",
@@ -114,7 +148,23 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "main",
+  "body": [
+   "abdomen",
+   "diaphragm"
+  ],
+  "goals": [
+   "breathwork",
+   "strength"
+  ],
+  "hold": 10,
+  "contra": [
+   "Pregnancy and menstruation",
+   "Hernia, ulcers, gastric problems or recent abdominal surgery",
+   "Heart conditions or high blood pressure",
+   "Practise on an empty stomach only"
+  ]
  },
  {
   "id": "jalandhara-bandha",
@@ -154,7 +204,23 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "main",
+  "body": [
+   "neck",
+   "throat"
+  ],
+  "goals": [
+   "breathwork",
+   "calm"
+  ],
+  "hold": 10,
+  "contra": [
+   "Neck problems or cervical spondylosis",
+   "Vertigo or dizziness",
+   "High blood pressure or heart conditions",
+   "Hold only for a few seconds"
+  ]
  },
  {
   "id": "mula-bandha",
@@ -194,7 +260,21 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "main",
+  "body": [
+   "pelvic floor"
+  ],
+  "goals": [
+   "breathwork",
+   "focus"
+  ],
+  "hold": 15,
+  "contra": [
+   "Pregnancy or recovery from surgery (ask a qualified teacher)",
+   "Pelvic pain (keep the contraction very soft)",
+   "Do not over-clench"
+  ]
  },
  {
   "id": "viparita-karani",
@@ -230,7 +310,26 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "close",
+  "body": [
+   "legs",
+   "back",
+   "feet"
+  ],
+  "goals": [
+   "calm",
+   "relax"
+  ],
+  "hold": 120,
+  "contra": [
+   "Glaucoma or other eye pressure problems",
+   "Severe high blood pressure",
+   "Menstruation",
+   "Neck injury",
+   "Hiatus hernia or reflux",
+   "Late pregnancy"
+  ]
  },
  {
   "id": "shambhavi-mudra",
@@ -270,7 +369,22 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "open",
+  "body": [
+   "eyes",
+   "forehead"
+  ],
+  "goals": [
+   "focus",
+   "calm"
+  ],
+  "hold": 30,
+  "contra": [
+   "Eye conditions (glaucoma, recent eye surgery)",
+   "Headaches or migraine (stop if pain begins)",
+   "Epilepsy or light sensitivity (ask a doctor first)"
+  ]
  },
  {
   "id": "ashwini-mudra",
@@ -310,7 +424,22 @@
    }
   ],
   "approx": false,
-  "posture_only": true
+  "posture_only": true,
+  "phase": "main",
+  "body": [
+   "pelvic floor",
+   "abdomen"
+  ],
+  "goals": [
+   "breathwork",
+   "focus"
+  ],
+  "hold": 15,
+  "contra": [
+   "Pregnancy or recovery from surgery (ask a qualified teacher)",
+   "Pelvic pain",
+   "Do not strain"
+  ]
  },
  {
   "id": "pataka",
@@ -350,7 +479,22 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "wrists",
+   "fingers"
+  ],
+  "goals": [
+   "dance",
+   "focus"
+  ],
+  "hold": 20,
+  "contra": [
+   "Wrist or finger pain (keep the hand relaxed)",
+   "Arthritis flare in the fingers"
+  ]
  },
  {
   "id": "tripataka",
@@ -386,7 +530,22 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "wrists",
+   "fingers"
+  ],
+  "goals": [
+   "dance",
+   "focus"
+  ],
+  "hold": 20,
+  "contra": [
+   "Finger stiffness or arthritis (do not force the ring finger)",
+   "Wrist pain"
+  ]
  },
  {
   "id": "ardhachandra",
@@ -422,7 +581,22 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "wrists",
+   "thumb"
+  ],
+  "goals": [
+   "dance",
+   "focus"
+  ],
+  "hold": 20,
+  "contra": [
+   "Thumb or wrist pain",
+   "Arthritis flare in the fingers"
+  ]
  },
  {
   "id": "mushti",
@@ -458,7 +632,22 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "wrists",
+   "fingers"
+  ],
+  "goals": [
+   "dance",
+   "strength"
+  ],
+  "hold": 15,
+  "contra": [
+   "Hand or wrist pain (do not clench painfully)",
+   "Arthritis flare in the fingers"
+  ]
  },
  {
   "id": "shikhara",
@@ -494,7 +683,22 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "wrists",
+   "thumb"
+  ],
+  "goals": [
+   "dance",
+   "focus"
+  ],
+  "hold": 20,
+  "contra": [
+   "Thumb or wrist pain",
+   "Arthritis flare in the fingers"
+  ]
  },
  {
   "id": "anjali",
@@ -530,7 +734,23 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "open",
+  "body": [
+   "hands",
+   "shoulders",
+   "chest"
+  ],
+  "goals": [
+   "calm",
+   "focus",
+   "dance"
+  ],
+  "hold": 30,
+  "contra": [
+   "No special precautions; relax the shoulders",
+   "Wrist or shoulder pain (lower the hands)"
+  ]
  },
  {
   "id": "suchi",
@@ -570,6 +790,20 @@
    }
   ],
   "approx": false,
-  "posture_only": false
+  "posture_only": false,
+  "phase": "dance",
+  "body": [
+   "hands",
+   "fingers"
+  ],
+  "goals": [
+   "dance",
+   "focus"
+  ],
+  "hold": 20,
+  "contra": [
+   "Finger or wrist pain (do not stiffen the finger)",
+   "Arthritis flare in the fingers"
+  ]
  }
 ]
