@@ -63,7 +63,7 @@ dialog h2::after{display:none}
 .ringwrap{position:relative;width:min(280px,70vw);margin:10px auto}
 .ringwrap svg{width:100%;transform:rotate(-90deg)}
 .ringwrap .bg{stroke:#f1e6cb}.ringwrap .fg{stroke:url(#g);transition:stroke-dashoffset 1s linear}
-.ringwrap .rays{position:absolute;width:128%;height:128%;left:-14%;top:-14%;animation:spin 30s linear infinite;opacity:.9}
+.ringwrap svg.rays{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:128%;max-width:none;height:auto;aspect-ratio:1/1;translate:-50% -50%;transform-origin:50% 50%;pointer-events:none;animation:spin 30s linear infinite;opacity:.9}.ringwrap>svg:not(.rays){display:block}
 .big{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3rem,10vw,4.6rem);font-family:Cambria,Georgia,serif;color:var(--maroon);margin:0}
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0}
 .dots span{width:32px;height:32px;border-radius:50%;border:2px solid var(--saffron);display:grid;place-items:center;font-size:.8rem;transition:.3s}
