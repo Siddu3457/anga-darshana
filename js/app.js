@@ -41,21 +41,22 @@ const page=document.body.dataset.page;
 load().then(D=>{({library,surya,sources,roadmap,planner})[page]?.(D);setTimeout(reveal,60)}).catch(e=>{const m=$('#app');if(m)m.textContent='Could not load content: '+e.message});
 function library(D){
  const app=$('#app');let kind='asanas';
- app.innerHTML='<div class="tools"><div class="tabs" role="group" aria-label="Type"><button data-k="asanas" aria-pressed="true">Asanas (15)</button><button data-k="mudras" aria-pressed="false">Mudras (15)</button></div><input type="search" id="q" placeholder="Search name, meaning or source" aria-label="Search"><select id="lv" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><p class="count" id="cnt" aria-live="polite"></p><div class="grid" id="g"></div><dialog id="dlg"></dialog>';
+ const GL=[['calm','Calm the mind'],['focus','Focus'],['flexibility','Flexibility'],['strength','Strength'],['posture','Posture'],['balance','Balance'],['breathwork','Breath work'],['relax','Relaxation'],['dance','Dance']],BP=[...new Set(D.asanas.concat(D.mudras).flatMap(i=>i.body||[]))].sort();
+ app.innerHTML='<div class="tools"><div class="tabs" role="group" aria-label="Type"><button data-k="asanas" aria-pressed="true">Asanas ('+D.asanas.length+')</button><button data-k="mudras" aria-pressed="false">Mudras ('+D.mudras.length+')</button></div><input type="search" id="q" placeholder="Search name, meaning, benefit or body part" aria-label="Search"><select id="gf" aria-label="Goal"><option value="">Any goal</option>'+GL.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select><select id="bf" aria-label="Body part"><option value="">Any body part</option>'+BP.map(x=>'<option>'+x+'</option>').join('')+'</select><select id="lv" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><p class="count" id="cnt" aria-live="polite"></p><div class="grid" id="g"></div><dialog id="dlg"></dialog>';
  const g=$('#g'),dlg=$('#dlg');
 
  function draw(){
-  const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value;
+  const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value,gf=$('#gf').value,bf=$('#bf').value;
   const words=t=>String(t).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
   const ws=(t)=>words(t).some(w=>w.startsWith(q));
   const score=i=>{if(!q)return 1;
    const nm=i.name.toLowerCase();
-   if(nm.startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;
+   if(nm.startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;if((i.body||[]).some(b=>b.startsWith(q)))return 4;
    if(q.length>=3){if(nm.includes(q))return 3;
     if((i.kind||'').toLowerCase().includes(q)||i.source.text.toLowerCase().includes(q)||i.source.ref.toLowerCase().includes(q))return 2;
     if([...i.steps,...i.benefits].join(' ').toLowerCase().includes(q))return 1}
    return 0};
-  const items=D[kind].map(i=>[score(i),i]).filter(x=>x[0]>0&&(!lv||x[1].level===lv)).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  const items=D[kind].map(i=>[score(i),i]).filter(x=>x[0]>0&&(!lv||x[1].level===lv)&&(!gf||(x[1].goals||[]).includes(gf))&&(!bf||(x[1].body||[]).includes(bf))).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   $('#cnt').textContent=items.length+' of '+D[kind].length+' shown'+(q?' for "'+$('#q').value.trim()+'"':'');
   g.innerHTML='';
   if(!items.length)g.innerHTML='<div class="card empty"><h3>No matches</h3><p>Nothing matches that search. Try a Sanskrit name such as Padma, or an English meaning such as lotus. Clear the search or level filter to see everything.</p></div>';
@@ -78,7 +79,7 @@ function library(D){
   dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.dcont').scrollTop=0;
  }
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
- $('#q').oninput=draw;$('#lv').onchange=draw;customSelect($('#lv'));draw();
+ $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();
 }
 function surya(D){
  const S=D.surya,app=$('#app');let i=0,secs=20,left=secs,t=null,done=false,fin=false;
