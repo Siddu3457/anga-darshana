@@ -6,7 +6,7 @@ Static site, no backend. Double-click `index.html` to open it.
 - Guided practice: step-by-step walkthrough, timed hold with a breath pacer, logged to the planner.
 - Each practice lists cautions and who should avoid it, and can be shared by link or printed as a card.
 - Works offline and can be installed (service worker over http/https).
-- Language switcher (menu at the top right): Hindi, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Spanish, French. Sanskrit names and verses are never translated. The interface and the short practice names and meanings are translated; the long texts (steps, benefits, cautions, who should avoid it, sources and roadmap details) stay in English for now. All translations are machine-generated and should be checked by a fluent reader.
+- Language switcher (menu at the top right): Hindi, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Spanish, French. Sanskrit names and verses are never translated. The interface, practice meanings, steps, benefits, cautions, who-should-avoid texts and the Sources and Roadmap details are translated; the Library search also matches words in the selected language. All translations are machine-generated and should be checked by a fluent reader.
 
 ## Editing
 - Content lives in `data/*.json`. `data/bundle.js` is the same content packaged so the site works from file:// without a server. After editing a JSON file run `node build-bundle.js`.

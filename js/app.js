@@ -48,15 +48,18 @@ function library(D){
  const g=$('#g'),dlg=$('#dlg');
 
  function draw(){
-  const q=$('#q').value.trim().toLowerCase(),lv=$('#lv').value,gf=$('#gf').value,bf=$('#bf').value;
-  const words=t=>String(t).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
-  const ws=(t)=>words(t).some(w=>w.startsWith(q));
+  const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const q=norm($('#q').value.trim()),lv=$('#lv').value,gf=$('#gf').value,bf=$('#bf').value;
+  const T=s=>(window.IKSI18N?window.IKSI18N.tr(String(s)):String(s));
+  const words=t=>norm(t).split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean);
+  const both=s=>[s,T(s)];
+  const ws=t=>both(t).some(x=>words(x).some(w=>w.startsWith(q)));
+  const has=t=>both(t).some(x=>norm(x).includes(q));
   const score=i=>{if(!q)return 1;
-   const nm=i.name.toLowerCase();
-   if(nm.startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;if((i.body||[]).some(b=>b.startsWith(q)))return 4;
-   if(q.length>=3){if(nm.includes(q))return 3;
-    if((i.kind||'').toLowerCase().includes(q)||i.source.text.toLowerCase().includes(q)||i.source.ref.toLowerCase().includes(q))return 2;
-    if([...i.steps,...i.benefits].join(' ').toLowerCase().includes(q))return 1}
+   if(norm(i.name).startsWith(q))return 6;if(ws(i.name))return 5;if(ws(i.dev))return 5;if(ws(i.meaning))return 4;if((i.body||[]).some(ws))return 4;
+   if(q.length>=3||/[^\x00-\x7f]/.test(q)){if(has(i.name))return 3;
+    if(has(i.kind||'')||has(i.source.text)||has(i.source.ref))return 2;
+    if([...i.steps,...i.benefits].some(has))return 1}
    return 0};
   const items=D[kind].map(i=>[score(i),i]).filter(x=>x[0]>0&&(!lv||x[1].level===lv)&&(!gf||(x[1].goals||[]).includes(gf))&&(!bf||(x[1].body||[]).includes(bf))).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   $('#cnt').textContent=items.length+' of '+D[kind].length+' shown'+(q?' for "'+$('#q').value.trim()+'"':'');
@@ -68,16 +71,16 @@ function library(D){
  function printCard(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   let pc=$('#printcard');if(!pc){pc=document.createElement('div');pc.id='printcard';document.body.appendChild(pc)}
-  pc.innerHTML='<h1>'+esc(i.name)+' <small>'+esc(i.dev)+'</small></h1><p>'+esc(i.meaning)+' · '+esc(i.level)+'</p><img src="'+esc(i.media)+'" alt=""><p class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</p><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3>'+li(i.cautions)+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3>'+li(i.contra):'')+'<p class="src">Educational only, not medical advice. Amrita Darshanam.</p>';
+  pc.innerHTML='<h1>'+esc(i.name)+' <small>'+esc(i.dev)+'</small></h1><p><span>'+esc(i.meaning)+'</span> · <span>'+esc(i.level)+'</span></p><img src="'+esc(i.media)+'" alt=""><p class="src">Source: <span>'+esc(i.source.text)+'</span>. <span>'+esc(i.source.ref)+'</span></p><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3>'+li(i.cautions)+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3>'+li(i.contra):'')+'<p class="src">Educational only, not medical advice. Amrita Darshanam.</p>';
   const im=pc.querySelector('img'),go=()=>setTimeout(()=>window.print(),50);
   if(im.complete)go();else{im.onload=go;im.onerror=go}}
  function open(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const V=(i.views&&i.views.length)?i.views:[{src:i.media,label:'Main view'}];
   const cap=v=>v.src.endsWith('.svg')?'<span>Original stylised diagram. An approximation; the glow marks where attention goes.</span>':'<span>AI-generated image (Figma). Generated images can get form or fingers wrong.</span>'+(i.approx?' <span>This one is approximate.</span>':'')+(i.posture_only?' <span>It shows the outer posture only; the lock itself is internal.</span>':'')+' <span>Follow the written steps and a teacher.</span>';
-  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
+  dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p><span>'+esc(i.meaning)+'</span> · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: <span>'+esc(i.source.text)+'</span>. <span>'+esc(i.source.ref)+'</span></div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
   const gm=$('#gm');
-  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').innerHTML='<b>'+esc(v.label)+'.</b> '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
+  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').innerHTML='<b><span>'+esc(v.label)+'</span>.</b> '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
   dlg.querySelectorAll('.gt').forEach(b=>b.onclick=()=>show(+b.dataset.k));
   gm.onclick=()=>show((+gm.dataset.k+1)%V.length);
   gm.style.cursor=V.length>1?'pointer':'default';
@@ -89,7 +92,7 @@ function library(D){
   dlg.showModal();dlg.scrollTop=0;dlg.querySelector('.dcont').scrollTop=0;
  }
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
- $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();
+ $('#q').oninput=draw;$('#lv').onchange=draw;$('#gf').onchange=draw;$('#bf').onchange=draw;customSelect($('#lv'));customSelect($('#gf'));customSelect($('#bf'));draw();document.addEventListener('iks-lang',draw);
  const hp=/p=([a-z0-9-]+)/.exec(location.hash);if(hp){const f=D.asanas.concat(D.mudras).find(x=>x.id===hp[1]);if(f){if(D.mudras.includes(f)){kind='mudras';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));draw()}setTimeout(()=>open(f),150)}}
 }
 function surya(D){

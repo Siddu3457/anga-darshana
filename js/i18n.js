@@ -11,7 +11,7 @@ function tr(str){
  if(lang==='en'||!str)return str;
  var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(str),core=m[2];if(!core)return str;
  var hit=dict[core];
- if(hit===undefined){for(var i=0;i<pats.length;i++){var r=pats[i][0].exec(core);if(r){var n=0;hit=pats[i][1].replace(/\{\}/g,function(){return tr(r[++n])||r[n]});break}}}
+ if(hit===undefined){for(var i=0;i<pats.length;i++){var r=pats[i][0].exec(core);if(r){var n=0;hit=pats[i][1].replace(/\{(\d?)\}/g,function(m0,d){var j=d?+d:++n;return tr(r[j])||r[j]});break}}}
  if(hit===undefined){var my=/^([A-Z][a-z]+) (\d{4})$/.exec(core);if(my&&dict[my[1]])hit=dict[my[1]]+' '+my[2]}
  if(hit===undefined){var d=/^(\d{1,2}) ([A-Z][a-z]+) (\d{4})(?:, (.*))?$/.exec(core);if(d&&dict[d[2]]){hit=d[1]+' '+dict[d[2]]+' '+d[3]+(d[4]?', '+tr(d[4]):'')}}
  if(hit===undefined){if(/[A-Za-z]{3}/.test(core)&&!/[\u0900-\u0dff]/.test(core))missing[core]=1;return str}
@@ -48,7 +48,8 @@ function load(code,cb){
 function apply(code){
  load(code,function(){lang=code;mk(window.IKS_LANG[code]);document.documentElement.lang=code;
   try{localStorage.setItem(K,code)}catch(e){}
-  all();var sel=document.getElementById('langsel');if(sel){sel.value=code;if(sel._sync)sel._sync()}})}
+  all();var sel=document.getElementById('langsel');if(sel){sel.value=code;if(sel._sync)sel._sync()}
+  try{document.dispatchEvent(new CustomEvent('iks-lang',{detail:code}))}catch(e){}})}
 function menu(){
  var nav=document.querySelector('header.site .bar');if(!nav||document.getElementById('langsel'))return;
  var w=document.createElement('div');w.className='lang';w.setAttribute('data-notr','');
