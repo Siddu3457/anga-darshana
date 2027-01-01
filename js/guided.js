@@ -29,7 +29,7 @@ function head(){
  $('.gp-bar i',box).style.width=(S.i/S.list.length*100)+'%'}
 function setup(){
  stopT();head();var p=S.list[S.i],n=p.steps.length,k=S.k;
- var warn=(p.contra&&p.contra.length)?'<p class="gp-warn"><b>Before you begin:</b> '+esc(p.contra[0])+'. Not medical advice. Stop if anything hurts.</p>':'';
+ var warn=(p.contra&&p.contra.length)?'<p class="gp-warn"><b>Before you begin:</b> <span>'+esc(p.contra[0])+'.</span> <span>Not medical advice. Stop if anything hurts.</span></p>':'';
  $('.gp-stage',box).innerHTML='<div class="gp-step"><span class="gp-sn">Step '+(k+1)+' of '+n+'</span><p class="gp-st">'+esc(p.steps[k])+'</p></div>'+(k===0?warn:'');
  var b=[];
  if(k>0)b.push({t:'Back',alt:1,f:function(){S.k--;setup()}});
@@ -55,7 +55,7 @@ function hold(){
 function finishPose(secs){
  var p=S.list[S.i];if(secs>=5){logDone(p,secs);S.secs+=secs;S.done++}
  head();var more=S.i<S.list.length-1;
- $('.gp-stage',box).innerHTML='<div class="gp-done"><div class="gp-tick">\u2713</div><p class="gp-st">'+(secs>=5?'Well done.':'Pose skipped.')+' Release gently and take a natural breath.</p>'+(more?'<p class="gp-next">Next: <b>'+esc(S.list[S.i+1].name)+'</b></p>':'')+'</div>';
+ $('.gp-stage',box).innerHTML='<div class="gp-done"><div class="gp-tick">\u2713</div><p class="gp-st"><span>'+(secs>=5?'Well done.':'Pose skipped.')+'</span> <span>Release gently and take a natural breath.</span></p>'+(more?'<p class="gp-next">Next: <b>'+esc(S.list[S.i+1].name)+'</b></p>':'')+'</div>';
  btns(more?[{t:'Next pose',f:function(){S.i++;S.k=0;setup()}},{t:'Stop here',alt:1,f:summary}]:[{t:'Finish',f:summary}]);
 }
 function next(){if(S.i<S.list.length-1){S.i++;S.k=0;setup()}else summary()}
@@ -63,7 +63,7 @@ function summary(){
  stopT();$('.gp-bar i',box).style.width='100%';$('.gp-count',box).textContent='All done';
  $('.gp-name',box).textContent=S.done?'Practice complete':'Session ended';$('.gp-dev',box).textContent='';
  var m=Math.floor(S.secs/60),s=S.secs%60;
- $('.gp-stage',box).innerHTML='<div class="gp-done"><div class="gp-tick">\u2713</div><p class="gp-st">'+(S.done?S.done+' pose'+(S.done>1?'s':'')+' practised, '+(m?m+' min ':'')+s+' s of holds.':'No poses were completed this time.')+'</p>'+(S.done?'<p class="gp-next">Saved to your planner for today. It will show on the year calendar.</p>':'')+'</div>';
+ $('.gp-stage',box).innerHTML='<div class="gp-done"><div class="gp-tick">\u2713</div><p class="gp-st">'+(S.done?'<span>Poses practised: '+S.done+'</span> <span>Time in holds: '+(m?m+' min ':'')+s+' s</span>':'No poses were completed this time.')+'</p>'+(S.done?'<p class="gp-next">Saved to your planner for today. It will show on the year calendar.</p>':'')+'</div>';
  btns([{t:'Close',f:close},{t:'Open planner',alt:1,f:function(){location.href='planner.html'}}]);
 }
 function open(list,opts){

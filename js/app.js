@@ -72,10 +72,10 @@ function library(D){
  function open(i){
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const V=(i.views&&i.views.length)?i.views:[{src:i.media,label:'Main view'}];
-  const cap=v=>v.src.endsWith('.svg')?'Original stylised diagram. An approximation; the glow marks where attention goes.':'AI-generated image (Figma). Generated images can get form or fingers wrong'+(i.approx?'; this one is approximate':'')+(i.posture_only?'. It shows the outer posture only; the lock itself is internal':'')+'. Follow the written steps and a teacher.';
+  const cap=v=>v.src.endsWith('.svg')?'<span>Original stylised diagram. An approximation; the glow marks where attention goes.</span>':'<span>AI-generated image (Figma). Generated images can get form or fingers wrong.</span>'+(i.approx?' <span>This one is approximate.</span>':'')+(i.posture_only?' <span>It shows the outer posture only; the lock itself is internal.</span>':'')+' <span>Follow the written steps and a teacher.</span>';
   dlg.innerHTML='<div class="dg"><div class="gal"><figure class="gmain"><img id="gm" alt=""><figcaption id="gc"></figcaption></figure>'+(V.length>1?'<div class="gthumbs" role="tablist" aria-label="Views">'+V.map((v,k)=>'<button type="button" class="gt" data-k="'+k+'" aria-label="'+esc(v.label)+'"><img src="'+esc(v.src)+'" alt=""><span>'+esc(v.label)+'</span></button>').join('')+'</div>':'')+'</div><div class="dcont"><button type="button" class="x" id="cl" aria-label="Close">×</button><h2>'+esc(i.name)+' <small class="dev">'+esc(i.dev)+'</small></h2><p>'+esc(i.meaning)+' · <span class="tag '+esc(i.level)+'">'+esc(i.level)+'</span>'+(i.approx?' <span class="tag approx2">Approximate image</span>':'')+'</p><div class="src">Source: '+esc(i.source.text)+'. '+esc(i.source.ref)+'</div><div class="dact"><button type="button" class="btn" id="gp">Practise this, step by step</button><button type="button" class="btn alt" id="shr">Share</button><button type="button" class="btn alt" id="prt">Print card</button><span class="shm" id="shm" role="status"></span></div><div class="dbody"><div class="dcol"><h3>Steps</h3><ol>'+i.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><div class="dcol"><h3>Benefits</h3>'+li(i.benefits)+'<h3>Cautions</h3><div class="warn">'+li(i.cautions)+'</div>'+((i.contra&&i.contra.length)?'<h3>Who should avoid it</h3><div class="warn">'+li(i.contra)+'<p class="src">Not medical advice. If you are unsure, ask a doctor or a qualified teacher first.</p></div>':'')+'</div></div></div></div>';
   const gm=$('#gm');
-  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').textContent=v.label+'. '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
+  const show=k=>{const v=V[k];gm.src=v.src;gm.alt=i.name+': '+v.label;$('#gc').innerHTML='<b>'+esc(v.label)+'.</b> '+cap(v);dlg.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===k));gm.dataset.k=k};
   dlg.querySelectorAll('.gt').forEach(b=>b.onclick=()=>show(+b.dataset.k));
   gm.onclick=()=>show((+gm.dataset.k+1)%V.length);
   gm.style.cursor=V.length>1?'pointer':'default';
@@ -99,7 +99,7 @@ function surya(D){
  const SK='iks-surya-v1',td=()=>dkey();
  let log;try{log=JSON.parse(localStorage.getItem(SK))||{}}catch(e){log={}}
  function logRound(){log[td()]=(log[td()]||0)+1;try{localStorage.setItem(SK,JSON.stringify(log));const P=JSON.parse(localStorage.getItem('iks-planner-v1')||'{}');P.log=P.log||{};const d=P.log[td()]=P.log[td()]||{};d['Surya Namaskara (one round)']=true;localStorage.setItem('iks-planner-v1',JSON.stringify(P))}catch(e){}prog()}
- function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);days.push([d.toLocaleDateString(undefined,{weekday:'short'}),log[key]||0])}
+ function prog(){const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);days.push([d.toLocaleDateString(document.documentElement.lang||undefined,{weekday:'short'}),log[key]||0])}
   const tot=Object.values(log).reduce((a,b)=>a+b,0),mx=Math.max(1,...days.map(x=>x[1]));
   $('#sprog').innerHTML='<div class="card stats"><div class="stat"><b>'+(log[td()]||0)+'</b>rounds today</div><div class="stat"><b>'+tot+'</b>rounds in total</div><div class="bars" aria-label="Rounds in the last 7 days">'+days.map(x=>'<div class="bar1" title="'+x[1]+' rounds"><i style="height:'+(8+x[1]/mx*52)+'px"></i><small>'+x[0]+'</small></div>').join('')+'</div></div><p class="src">A round is logged when the timer finishes step 12. It also ticks the Planner task for today. Saved only in this browser.</p>'}
  function chips(){$('#steps12').innerHTML=S.steps.map((x,k)=>'<button class="step12'+(k===i?' cur':k<i?' past':'')+'" data-k="'+k+'"><img src="'+esc(x.img)+'" data-fb="'+esc(x.fallback)+'" alt=""><span class="n">'+x.n+'</span><b>'+esc(x.pose)+'</b><span class="dev">'+esc(x.dev)+'</span><em>'+esc(x.sun)+'</em><small>'+esc(x.breath)+'</small></button>').join('');
@@ -136,16 +136,16 @@ function planner(){
   for(let m=0;m<12;m++){
    const off=new Date(yr,m,1).getDay(),nd=new Date(yr,m+1,0).getDate();
    let md=0;for(let k=1;k<=nd;k++)if(cnt(yr+'-'+pad(m+1)+'-'+pad(k)))md++;yd+=md;
-   h+='<section class="ymonth" aria-label="'+MN[m]+' '+yr+'"><h3>'+MN[m]+(md?' <small>'+md+' day'+(md>1?'s':'')+'</small>':'')+'</h3><div class="ydays">'+['S','M','T','W','T','F','S'].map(w=>'<span class="yw">'+w+'</span>').join('')+'<span style="grid-column:span '+off+'"'+(off?'':' hidden')+'></span>';
+   h+='<section class="ymonth" aria-label="'+MN[m]+' '+yr+'"><h3>'+MN[m]+(md?' <small>Days: '+md+'</small>':'')+'</h3><div class="ydays">'+['S','M','T','W','T','F','S'].map(w=>'<span class="yw">'+w+'</span>').join('')+'<span style="grid-column:span '+off+'"'+(off?'':' hidden')+'></span>';
    for(let k=1;k<=nd;k++){const key=yr+'-'+pad(m+1)+'-'+pad(k),n=cnt(key),dn=n>0;
-    h+='<button type="button" class="yd'+(dn?' y l'+Math.min(3,n):'')+(key===tk?' today':'')+(key===sel?' sel':'')+'" data-d="'+key+'" aria-label="'+k+' '+MN[m]+' '+yr+(dn?', '+n+(n>1?' practices':' practice')+' done':'')+'">'+k+'</button>'}
+    h+='<button type="button" class="yd'+(dn?' y l'+Math.min(3,n):'')+(key===tk?' today':'')+(key===sel?' sel':'')+'" data-d="'+key+'" aria-label="'+k+' '+MN[m]+' '+yr+(dn?', Practices: '+n:'')+'">'+k+'</button>'}
    h+='</div></section>'}
-  h+='</div><p class="src ysum">'+(yd?yd+' practice day'+(yd>1?'s':'')+' in '+yr+'. Darker squares mean more practices that day.':'No practice days recorded in '+yr+' yet.')+'</p><div class="ydetail" id="yd" aria-live="polite">'+yearDetail()+'</div>';return h}
+  h+='</div><p class="src ysum">'+(yd?'Practice days in '+yr+': '+yd+'. Darker squares mean more practices that day.':'No practice days recorded in '+yr+' yet.')+'</p><div class="ydetail" id="yd" aria-live="polite">'+yearDetail()+'</div>';return h}
  function yearDetail(){
   if(!sel)return '<p class="src">Tap a day to see what was practised.</p>';
-  const p=sel.split('-'),L=new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const p=sel.split('-'),L=new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString(document.documentElement.lang||undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const done=Object.keys(st.log[sel]||{}).filter(t=>st.log[sel][t]);
-  const g=gl[sel];return '<h3>'+esc(L)+'</h3>'+(g?'<p class="src">Guided practice: '+g.sessions+' pose'+(g.sessions>1?'s':'')+', '+Math.floor(g.seconds/60)+' min '+(g.seconds%60)+' s of holds.</p>':'')+(done.length?'<ul>'+done.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="src">No practices recorded this day.</p>')}
+  const g=gl[sel];return '<h3>'+esc(L)+'</h3>'+(g?'<p class="src"><span>Guided practice</span> <span>Poses practised: '+g.sessions+'</span> <span>Time in holds: '+(g.seconds>=60?Math.floor(g.seconds/60)+' min ':'')+(g.seconds%60)+' s</span></p>':'')+(done.length?'<ul>'+done.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="src">No practices recorded this day.</p>')}
  function yearBind(){
   const go=y=>{yr=y;draw()};
   $('#yp').onclick=()=>go(yr-1);$('#yn').onclick=()=>go(yr+1);$('#yt').onclick=()=>{sel=lk();go(new Date().getFullYear())};
@@ -164,4 +164,4 @@ function planner(){
  draw();
 }
 })();
-;(function(){var h=document.head;['polish','home','lightbox','guided','routines','pwa'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
+;(function(){var h=document.head;['polish','home','lightbox','guided','routines','pwa','i18n'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
