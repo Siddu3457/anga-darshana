@@ -1,0 +1,116 @@
+/* Light / dark theme. Light is the original maroon and cream look (no overrides needed).
+   Dark re-maps the palette and re-pins the surfaces that used hard-coded light colours. */
+html{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+
+/* toggle button, sits beside the language menu */
+.lang{gap:8px}
+.bar>.themebtn{margin-left:6px}
+.themebtn{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;cursor:pointer;transition:.2s}
+.themebtn:hover{background:#ffffff33;border-color:var(--gold);box-shadow:0 0 0 3px #e9b94944}
+.themebtn svg{width:18px;height:18px;grid-area:1/1;transition:transform .45s,opacity .3s}
+.ti-sun{opacity:0;transform:rotate(-80deg) scale(.5)}
+html[data-theme=dark] .ti-sun{opacity:1;transform:none}
+html[data-theme=dark] .ti-moon{opacity:0;transform:rotate(80deg) scale(.5)}
+.themebtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:700px){.bar{gap:10px}}
+
+html[data-theme=dark]{
+--cream:#1b1311;--cream-d:#2b201b;--ink:#f0e4d0;--muted:#c0aa97;
+--maroon:#f0c4a4;--saffron-d:#f0a24a;--wine:#7a2a36}
+html[data-theme=dark] body{background-color:#1b1311;background-image:radial-gradient(circle at 10% 0,#f29a2e18,transparent 40%),radial-gradient(circle at 100% 30%,#a1303f1c,transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23f29a2e' stroke-opacity='.07'%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='55'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Cpath d='M100 20v160M20 100h160M43 43l114 114M157 43L43 157'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* always-maroon bands keep cream text in both themes */
+html[data-theme=dark] header.site{background:linear-gradient(180deg,#2a090ff2,#45141ef2);color:#fbf4e4}
+html[data-theme=dark] .brand,html[data-theme=dark] nav a,html[data-theme=dark] .pagehead h1,html[data-theme=dark] .hero,html[data-theme=dark] .cta{color:#fbf4e4}
+html[data-theme=dark] nav a[aria-current]{color:var(--maroon-d)}
+html[data-theme=dark] footer{color:#f1e6cb;background:#2a0a10}
+html[data-theme=dark] footer a{color:var(--gold)}
+html[data-theme=dark] .pagehead{background:linear-gradient(120deg,#2a0a10,#4f1520 70%,#6a2230)}
+html[data-theme=dark] .hero{background:radial-gradient(circle at 50% 35%,#7a2533 0,#4a1019 45%,#2a0a10 100%)}
+html[data-theme=dark] .cta{background:linear-gradient(135deg,#4a1019,#6e2432)}
+html[data-theme=dark] .cta h2{color:#fff8e8}
+html[data-theme=dark] .skip:focus{background:#2b201b;color:var(--ink)}
+
+/* surfaces */
+html[data-theme=dark] .card,html[data-theme=dark] .task,html[data-theme=dark] .names span,html[data-theme=dark] .names a,html[data-theme=dark] .step12,html[data-theme=dark] .how li,html[data-theme=dark] .chip{background:#251a17;border-color:#4a3830}
+html[data-theme=dark] .card{box-shadow:0 4px 16px #0006}
+html[data-theme=dark] .card:hover{box-shadow:0 14px 30px #000a}
+html[data-theme=dark] .how li,html[data-theme=dark] .spot{box-shadow:0 8px 24px #0005}
+html[data-theme=dark] .rb-ctl,html[data-theme=dark] .rb-out{background:#251a17;border-color:#4a3830;box-shadow:0 6px 20px #0005}
+html[data-theme=dark] .rb-list li,html[data-theme=dark] .rchip{background:#1b1311}
+html[data-theme=dark] .rchip{border-color:#4a3830}
+html[data-theme=dark] .rchip:hover{border-color:var(--saffron)}
+html[data-theme=dark] .rchip.on{background:var(--wine);border-color:var(--wine);color:#fff}
+html[data-theme=dark] input[type=search],html[data-theme=dark] input[type=text],html[data-theme=dark] select,html[data-theme=dark] .cs-btn{background:#251a17;border-color:#5a4538;color:var(--ink)}
+html[data-theme=dark] .lang .cs-btn{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+html[data-theme=dark] .lang .cs-btn:hover,html[data-theme=dark] .lang .cs.open .cs-btn{background:#ffffff33;border-color:var(--gold)}
+html[data-theme=dark] input::placeholder{color:#a8927f}
+html[data-theme=dark] .cs-list{background:#251a17;border-color:#4a3830;border-top-color:var(--saffron);box-shadow:0 16px 36px #000a}
+html[data-theme=dark] .cs-list li[aria-selected=true]{color:var(--maroon-d)}
+html[data-theme=dark] .cs-list li:hover,html[data-theme=dark] .cs-list li.hl{background:#3a2b25;color:var(--maroon)}
+html[data-theme=dark] .cs-list li[aria-selected=true]:hover{background:linear-gradient(90deg,var(--saffron),var(--gold));color:var(--maroon-d)}
+html[data-theme=dark] .tabs button,html[data-theme=dark] .x,html[data-theme=dark] .gp-x,html[data-theme=dark] .gt{background:#251a17;color:var(--maroon)}
+html[data-theme=dark] .tabs button{border-color:var(--saffron-d)}
+html[data-theme=dark] .tabs button[aria-pressed=true]{background:var(--saffron);border-color:var(--saffron);color:var(--maroon-d)}
+html[data-theme=dark] .tabs button:hover:not([aria-pressed=true]){background:#3a2b25}
+html[data-theme=dark] .x,html[data-theme=dark] .gp-x{border-color:var(--maroon)}
+html[data-theme=dark] .x:hover,html[data-theme=dark] .gp-x:hover{background:var(--wine);color:#fff}
+html[data-theme=dark] .btn.alt:hover{background:var(--gold);border-color:var(--gold);color:var(--maroon-d)}
+html[data-theme=dark] body[data-page=library] .tools{background:linear-gradient(180deg,#1b1311f2,#1b1311e0);box-shadow:0 6px 18px #0006}
+html[data-theme=dark] .spot{background:linear-gradient(135deg,#2a1e1a,#33241d);border-color:#4a3830}
+html[data-theme=dark] .media{border-color:#5a4538;background:repeating-linear-gradient(45deg,#231915,#231915 10px,#2a1e1a 10px,#2a1e1a 20px)}
+html[data-theme=dark] .src{background:#2b201b}
+html[data-theme=dark] .warn,html[data-theme=dark] .gp-warn{background:#33231a;color:var(--ink)}
+html[data-theme=dark] .warn{border-left-color:var(--saffron)}
+html[data-theme=dark] .ydetail,html[data-theme=dark] .ymonth{border-color:#4a3830}
+html[data-theme=dark] .step12.cur{background:linear-gradient(180deg,#3a2a17,#4a3218)}
+html[data-theme=dark] .step12 .n{color:#5a4538}
+html[data-theme=dark] .step12.past{opacity:.6}
+
+/* tags */
+html[data-theme=dark] .tag.Beginner{background:#22361a;color:#b9e39b}
+html[data-theme=dark] .tag.Intermediate,html[data-theme=dark] .tag.approx,html[data-theme=dark] .tag.approx2{background:#3b2a12;color:#f3c276}
+html[data-theme=dark] .tag.Advanced{background:#40191f;color:#f5aab3}
+html[data-theme=dark] #cue.ok{color:#9fd67a}
+
+/* dialogs, guided practice, lightbox */
+html[data-theme=dark] dialog,html[data-theme=dark] .gp-in{background:#1f1613;color:var(--ink);box-shadow:0 30px 80px #000}
+html[data-theme=dark] dialog::backdrop{background:#0c0605cc}
+html[data-theme=dark] .gal,html[data-theme=dark] .gp-img{background:linear-gradient(180deg,#2a1e1a,#1f1613)}
+html[data-theme=dark] .gmain img,html[data-theme=dark] .gp-img img,html[data-theme=dark] .lesson .pfig,html[data-theme=dark] .mfig img,html[data-theme=dark] .pfig{background:linear-gradient(180deg,#2a1e1a,#1f1613);border-color:#4a3830}
+html[data-theme=dark] .gmain img{box-shadow:0 8px 22px #0008}
+html[data-theme=dark] img[src$=".svg"],html[data-theme=dark] .thumb[src$=".svg"],html[data-theme=dark] .gmain img[src$=".svg"],html[data-theme=dark] .gt img[src$=".svg"],html[data-theme=dark] .gp-img img[src$=".svg"],html[data-theme=dark] .lesson .pfig[src$=".svg"]{background:#f6ecd6}
+html[data-theme=dark] .thumb{background:#2b201b;border-bottom-color:#4a3830}
+html[data-theme=dark] .step12 img{border-bottom-color:#4a3830}
+html[data-theme=dark] .gt{border-color:transparent;box-shadow:0 2px 6px #0006}
+html[data-theme=dark] .gt:hover,html[data-theme=dark] .gt[aria-selected=true]{border-color:var(--saffron)}
+html[data-theme=dark] .gp-bar{background:#4a3830}
+html[data-theme=dark] .gp-ring .bg,html[data-theme=dark] .ringwrap .bg{stroke:#3a2b26}
+html[data-theme=dark] img.shim{background:linear-gradient(100deg,#2b201b 30%,#3a2b25 50%,#2b201b 70%);background-size:220% 100%}
+html[data-theme=dark] .dcont{scrollbar-color:#f29a2e #2b201b}
+html[data-theme=dark] .dcont::-webkit-scrollbar-track,html[data-theme=dark] .gp-body::-webkit-scrollbar-track{background:#2b201b}
+html[data-theme=dark] .gp-body{scrollbar-color:#f29a2e #2b201b}
+html[data-theme=dark] ::-webkit-scrollbar-thumb{border-color:var(--cream-d)}
+html[data-theme=dark] ::-webkit-scrollbar-thumb:hover{background:var(--saffron-d)}
+
+/* hover states that turn gold need dark text */
+html[data-theme=dark] .yd{background:#382a25;color:var(--ink)}
+html[data-theme=dark] .yd:hover,html[data-theme=dark] .yd:focus-visible,html[data-theme=dark] .cal div:hover,html[data-theme=dark] .dots span:hover{background:var(--gold);color:var(--maroon-d)}
+html[data-theme=dark] .yd.y,html[data-theme=dark] .yd.y.l1,html[data-theme=dark] .yd.y.l2{color:var(--maroon-d)}
+html[data-theme=dark] .yd.y.l3{color:#fff}
+html[data-theme=dark] .dots .done,html[data-theme=dark] .dots .done:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+html[data-theme=dark] .dots .done{outline:1px solid #f0c4a488}
+html[data-theme=dark] .dots .on,html[data-theme=dark] .dots .on:hover{color:var(--maroon-d)}
+html[data-theme=dark] .names span:hover,html[data-theme=dark] .names a:hover{background:var(--wine);color:var(--gold)}
+html[data-theme=dark] .names a:hover small{color:var(--maroon-d)}
+html[data-theme=dark] .names a small{background:#3a2b25}
+html[data-theme=dark] .timeline .card:hover::after{background:var(--gold)}
+html[data-theme=dark] .bar1 i{opacity:.95}
+
+/* print: always a plain white page with black text, whatever the theme */
+@media print{
+html,html[data-theme=dark]{color-scheme:light}
+html[data-theme=dark] body{background:#fff!important;color:#000}
+#printcard,#printcard *{color:#000!important;background:none!important}
+}
