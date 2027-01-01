@@ -26,7 +26,7 @@ function customSelect(sel,forceUp){
  sync();
 }
 document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open')));
-const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
+const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['routines.html','Routines'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
 const here=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin','<a class="skip" href="#main">Skip to content</a><header class="site"><div class="bar"><a class="brand" href="index.html">'+logo+'Amrita <span>Darshanam</span></a><nav aria-label="Main">'+pages.map(p=>'<a href="'+p[0]+'"'+(p[0]===here?' aria-current="page"':'')+'>'+p[1]+'</a>').join('')+'</nav></div></header>');
 document.body.insertAdjacentHTML('beforeend','<footer>Amrita Darshanam: source-linked Indian embodied practices. Educational only, not medical advice. <a href="sources.html">Sources</a></footer>');
@@ -151,4 +151,4 @@ function planner(){
  draw();
 }
 })();
-;(function(){var h=document.head;['polish','home','lightbox','guided'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
+;(function(){var h=document.head;['polish','home','lightbox','guided','routines'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+n+'.css';h.appendChild(l);var s=document.createElement('script');s.src='js/'+n+'.js';s.defer=true;document.body.appendChild(s)})})();
