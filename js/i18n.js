@@ -48,13 +48,13 @@ function load(code,cb){
 function apply(code){
  load(code,function(){lang=code;mk(window.IKS_LANG[code]);document.documentElement.lang=code;
   try{localStorage.setItem(K,code)}catch(e){}
-  all();var sel=document.getElementById('langsel');if(sel)sel.value=code;})}
+  all();var sel=document.getElementById('langsel');if(sel){sel.value=code;if(sel._sync)sel._sync()}})}
 function menu(){
  var nav=document.querySelector('header.site .bar');if(!nav||document.getElementById('langsel'))return;
  var w=document.createElement('div');w.className='lang';w.setAttribute('data-notr','');
  var sel=document.createElement('select');sel.id='langsel';sel.setAttribute('aria-label','Language');sel.title='Language';
  LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];sel.appendChild(o)});
- sel.value=lang;sel.onchange=function(){apply(sel.value)};w.appendChild(sel);nav.appendChild(w)}
+ sel.value=lang;sel.onchange=function(){apply(sel.value)};w.appendChild(sel);nav.appendChild(w);if(window.IKS_customSelect){window.IKS_customSelect(sel);sel.parentNode.classList.add('cs-lang')}}
 window.IKSI18N={apply:apply,missing:function(){return Object.keys(missing)},langs:LANGS,tr:tr};
 function init(){menu();observe();if(lang!=='en')apply(lang)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

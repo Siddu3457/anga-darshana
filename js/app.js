@@ -21,10 +21,12 @@ function customSelect(sel,forceUp){
  const lab=()=>{b.textContent=sel.options[sel.selectedIndex].textContent};
  Array.from(sel.options).forEach((o,k)=>{const li=el('li',null,esc(o.textContent));li.setAttribute('role','option');li.onclick=()=>{sel.selectedIndex=k;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();w.classList.remove('open')};ul.appendChild(li)});
  function sync(){lab();Array.from(ul.children).forEach((li,k)=>li.setAttribute('aria-selected',k===sel.selectedIndex))}
+ sel._sync=sync;
  b.onclick=e=>{e.stopPropagation();const o=!w.classList.contains('open');document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open'));if(o){w.classList.add('open');const r=b.getBoundingClientRect();w.classList.toggle('up',forceUp||(innerHeight-r.bottom<280&&r.top>280))}};
  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=sel.selectedIndex+(e.key==='ArrowDown'?1:-1);if(n>=0&&n<sel.options.length){sel.selectedIndex=n;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}}else if(e.key==='Escape')w.classList.remove('open')};
  sync();
 }
+window.IKS_customSelect=customSelect;
 document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open')));
 const pages=[['index.html','Home'],['library.html','Library'],['surya.html','Surya Namaskara'],['routines.html','Routines'],['planner.html','Planner'],['sources.html','Sources'],['roadmap.html','Roadmap']];
 const here=location.pathname.split('/').pop()||'index.html';
